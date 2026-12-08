@@ -468,6 +468,39 @@
     background:var(--gold); color:#fff; font-weight:800; font-size:11px; font-family:'Inter',sans-serif; }
   .usd.big{ width:26px; height:26px; font-size:17px; vertical-align:3px; }
   .close-btn{ border-color:#EED9AE; background:#FFF8E8; }
+  /* Trade results: time in the trade, profit, % gain */
+  .pl-box{ margin-top:10px; padding:10px 12px; border-radius:14px; background:#fff; border:1.5px solid #E5E7EB; box-shadow:0 3px 0 #E5E7EB; }
+  .pl-box.loss{ background:#FEE2E2; border-color:#FCA5A5; box-shadow:0 3px 0 #FCA5A5; }
+  .pl-grid{ display:flex; align-items:center; gap:10px; }
+  .pl-left{ flex:1; min-width:0; }
+  .pl-row{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:7px 0; font-size:14px; }
+  .pl-dates{ white-space:nowrap; font-weight:600; }
+  .pl-to{ font-size:11px; font-weight:800; color:var(--ink-soft); margin:0 2px; }
+  .pl-lbl, .pl-days{ font-weight:800; font-size:12.5px; padding:2px 8px; border-radius:8px; color:#fff; background:linear-gradient(180deg,#34D399,#059669); border:1px solid #064E3B; box-shadow:0 3px 0 #064E3B; text-shadow:0 1px 1px rgba(0,0,0,.2); }
+  .pl-val{ font-weight:900; font-size:17px; }
+  .pl-in{ display:inline-flex; align-items:center; gap:2px; background:#fff; border:1.5px solid #D6D3C8; border-radius:9px; padding:3px 8px; font-weight:900; font-size:16px; }
+  .pl-in input{ border:0; outline:0; background:transparent; font:inherit; font-weight:900; width:86px; padding:0; color:inherit; }
+  .pl-in.pct input{ width:52px; }
+  .pl-in:focus-within{ border-color:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,.18); }
+  .pl-in.up{ color:#047857; } .pl-in.down{ color:#B91C1C; }
+  .pl-val.up{ color:#047857; } .pl-val.down{ color:#B91C1C; }
+  .pl-days{ margin-left:auto; }
+  /* calendar pages: rust top with metal rings, cream page, serif number */
+  .pl-cals{ gap:8px; align-items:center; }
+  .pl-eq{ font-weight:900; font-size:18px; color:var(--ink-soft); }
+  .pl-cal{ display:inline-block; width:50px; flex-shrink:0; border-radius:7px; background:linear-gradient(180deg,#FFFFFF 0%,#F4EEE2 100%); text-align:center; position:relative;
+    box-shadow:0 1px 0 #D8CDB8, 0 3px 6px rgba(0,0,0,.18); font-family:Georgia,'Times New Roman',serif; margin-top:6px; }
+  .pl-cal::before, .pl-cal::after{ content:''; position:absolute; top:-6px; width:5px; height:12px; border-radius:3px;
+    background:linear-gradient(90deg,#8A8F94,#E6E8EA 45%,#8A8F94); box-shadow:0 1px 1px rgba(0,0,0,.3); z-index:1; }
+  .pl-cal::before{ left:13px; } .pl-cal::after{ right:13px; }
+  .pc-top{ display:block; background:linear-gradient(180deg,#D0611F,#A9430F); color:#fff; font-size:11px; font-weight:700; letter-spacing:.12em;
+    padding:6px 0 3px; border-radius:7px 7px 0 0; }
+  .pc-n{ display:block; font-size:22px; font-weight:700; color:#2B2B2B; line-height:1; padding:5px 0 1px; }
+  .pc-w{ display:block; font-family:Inter,sans-serif; font-size:8.5px; font-weight:800; letter-spacing:.12em; color:#8C8C8C; padding:0 0 5px; text-transform:uppercase; }
+  .pl-cal.days{ margin-left:auto; }
+  textarea.inp.close-paste{ min-height:54px; font-size:13px; }
+  .trw2-pl{ display:inline-block; margin-top:4px; font-size:12px; font-weight:900; padding:2px 8px; border-radius:7px; background:#fff; }
+  .trw2-pl.up{ color:#047857; } .trw2-pl.down{ color:#B91C1C; }
   .tr-result{ margin-top:5px; font-size:11.5px; font-weight:800; padding:4px 8px; border-radius:7px; display:inline-block; background:#E4E9EA; color:#3F5A63; }
   .tr-result.win{ background:#DDF5EA; color:#0E7A52; }
   .tr-result.loss{ background:#FDE3E4; color:#B4232A; }
@@ -868,7 +901,7 @@
   .gg-note{ margin:0 0 9px; padding:8px 10px; border-radius:10px; background:#FFF8DD; border:1px solid #F3D78A; font-size:13.5px; color:#5B4300; }
   .gg-tos{ margin-top:10px; padding:8px 10px; border-radius:10px; background:#F3EEE2; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.4; color:#33505A; word-break:break-word; }
   .gg-tos span{ display:block; font-family:'Inter',sans-serif; font-size:11.5px; font-weight:700; color:var(--ink-soft); margin-bottom:3px; }
-  .edu{ display:block; margin:0 0 4px; color:#000; font-size:11px; font-weight:500; line-height:1.3; text-shadow:none; }
+  .edu{ display:block; margin:0 0 5px; color:#000; font-size:14.5px; font-weight:600; line-height:1.3; text-shadow:none; }
   .map-copy .edu{ margin:0 0 2px; }
   .foot-line{ display:block; white-space:nowrap; }
   .foot-line .ver{ font-size:11px; opacity:.85; }
@@ -1455,7 +1488,7 @@
             <li><b>Copy</b> puts a trade back on your clipboard, ready to paste into thinkorswim.</li>
             <li>Type a symbol in the search box to find a trade.</li>
             <li><b>Sort:</b> Ticker (A&ndash;Z), Date (tap again to flip newest &darr; / oldest &uarr;), the <b>year</b> button (2026 onward, or All), or 🟢 Open / 🔴 Closed.</li>
-            <li>Tap <b>OPEN</b> to close a trade; it turns red <b>CLOSED</b>. Tap a trade to edit, reopen or delete it.</li>
+            <li>Tap <b>OPEN</b> to close a trade: paste the closing order from TOS to see the days in the trade, the profit and the % gain. It turns red <b>CLOSED</b>. Tap a trade to edit, reopen or delete it.</li>
           </ul>
         </div>
         <div class="hs">
@@ -1544,7 +1577,7 @@
         <h3>How editing works</h3>
         <p class="help" style="margin:0;">Tap any friend's card, then <b>Manage</b> to edit, move the pin, or leave the group. Trades can be changed for 24 hours, pins and trips for 48 hours, then they lock so nothing gets changed by accident. Tap the lock button to unlock, make your change, and lock it again.</p>
       </div>
-    <div class="stamp-line" id="debug-stamp">build 2026-12-07-158</div>
+    <div class="stamp-line" id="debug-stamp">build 2026-12-07-163</div>
   </div>
 </div>
 <div id="print-area" aria-hidden="true"></div>
@@ -3114,10 +3147,64 @@
     return '$' + v.toLocaleString(undefined, { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
   }
   function resultText(c){
+    if(c.date){ const [y, m, d] = c.date.split('-').map(Number); return '✓ Closed · ' + new Date(y, m - 1, d).toLocaleDateString(undefined, { month:'short', day:'numeric' }); }
     return '✓ Closed' + (c.ts ? ' · ' + new Date(c.ts).toLocaleDateString(undefined, { month:'short', day:'numeric' }) : '');
   }
   function renderTradeStats(){}
-  // Ask first, then close.
+  // Results of a closed trade, worked out from the opening order and the pasted closing order.
+  // Profit = price change × contracts × multiplier (100 for options, 1 for stock).
+  // % gain = profit ÷ what was paid (debit) or the credit received (credit).
+  const isoDay = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  function tradeOpenISO(t){ return t.date || (t.ts ? isoDay(new Date(t.ts)) : isoDay(new Date())); }
+  function calcResult(t, closeText, closeISO){
+    const o = parseTOS(t.text.split('\n')[0]), c = parseTOS(String(closeText || '').split('\n')[0]);
+    const [y1, m1, d1] = tradeOpenISO(t).split('-').map(Number), [y2, m2, d2] = closeISO.split('-').map(Number);
+    const days = Math.max(0, Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000));
+    const out = { openISO: tradeOpenISO(t), closeISO, days, profit:null, pct:null };
+    if(!o) return out;
+    const num = v => parseFloat(String(v).replace(/,/g, ''));
+    const op = num(o.price); if(!isFinite(op)) return out;
+    const mult = o.mult ? (parseFloat(o.mult.split('/')[0]) || 100) : (o.strikes || o.type ? 100 : 1);
+    // what was paid (or collected) to open: used for %Gain, also when Profits is typed by hand
+    out.base = Math.abs(op) * (Math.abs(num(o.qty)) || 1) * mult || null;
+    const cp = c ? num(c.price) : NaN; if(!isFinite(cp)) return out;
+    const qty = Math.abs(num(c.qty)) || Math.abs(num(o.qty)) || 1;
+    const paid = o.side === 'BUY';   // BUY to open = paid (debit); SELL to open = collected (credit). TOS signs credits negative.
+    out.profit = Math.round((paid ? (cp - op) : (op - cp)) * qty * mult * 100) / 100;
+    const base = Math.abs(op) * qty * mult;
+    out.pct = base ? Math.round(out.profit / base * 1000) / 10 : null;
+    return out;
+  }
+  const shortDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${m}/${d}/${String(y).slice(2)}`; };
+  // A little calendar page: month on top, big day number, weekday underneath.
+  function calPage(iso){
+    const [y, m, d] = iso.split('-').map(Number), dt = new Date(y, m - 1, d);
+    return `<span class="pl-cal" aria-label="${esc(dt.toDateString())}"><span class="pc-top">${dt.toLocaleDateString('en-US', { month:'short' }).toUpperCase()}</span><span class="pc-n">${d}</span><span class="pc-w">${dt.toLocaleDateString('en-US', { weekday:'short' }).toUpperCase()}</span></span>`;
+  }
+  const fmtPct = v => v == null || !isFinite(v) ? '' : String(Math.round(v * 10) / 10);
+  const fmtMoney = v => v == null || !isFinite(v) ? '' : (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits:2 });
+  function resultBoxHtml(r, edit){
+    if(!r) return '';
+    const up = !(r.profit != null && r.profit < 0), cls = up ? 'up' : 'down';
+    const profitCell = edit
+      ? `<span class="pl-in ${cls}" id="pl-pin">$<input id="pl-profit" inputmode="decimal" placeholder="0" value="${esc(fmtMoney(r.profit))}" aria-label="Profit in dollars"></span>`
+      : `<span class="pl-val ${cls}">${r.profit == null ? '—' : (up ? '' : '−') + money(r.profit)}</span>`;
+    const pctCell = edit
+      ? `<span class="pl-in pct ${cls}" id="pl-cin"><input id="pl-pct" inputmode="decimal" placeholder="0" value="${esc(fmtPct(r.pct))}" aria-label="Percent gain">%</span>`
+      : `<span class="pl-val ${cls}">${r.pct == null ? '—' : (r.pct < 0 ? '−' : '') + Math.abs(r.pct) + '%'}</span>`;
+    return `<div class="pl-box${up ? '' : ' loss'}" id="${edit ? 'pl-box' : ''}">
+      <div class="pl-grid"><div class="pl-left">
+        <div class="pl-row"><span class="pl-lbl">Time in the Trade:</span>
+          <span class="pl-dates" id="${edit ? 'pl-dates' : ''}">${esc(shortDate(r.openISO))}<span class="pl-to"> TO </span>${esc(shortDate(r.closeISO))}</span></div>
+        <div class="pl-row"><span class="pl-lbl" id="${edit ? 'pl-plbl' : ''}">${up ? 'Profits:' : 'Loss:'}</span> ${profitCell}</div>
+        <div class="pl-row"><span class="pl-lbl">%Gain:</span> ${pctCell}</div>
+      </div>
+      <span class="pl-cal days" id="${edit ? 'pl-cal' : ''}" aria-label="${r.days} days in the trade"><span class="pc-top">${r.days === 1 ? 'DAY' : 'DAYS'}</span><span class="pc-n">${r.days}</span><span class="pc-w">in trade</span></span>
+      </div>
+    </div>`;
+  }
+  const numIn = v => { const n = parseFloat(String(v || '').replace(/[−–]/g, '-').replace(/[$,%\s]/g, '')); return isFinite(n) ? n : null; };
+  // Ask first, then close: paste the closing order to see the results.
   function openCloseTrade(id){
     const t = trades.find(x => x.id === id); if(!t) return;
     const p = parseTOS(t.text.split('\n')[0]);
@@ -3126,20 +3213,53 @@
       <div class="sh-head"><div class="tt-badge k3d" style="${tickerStyle(sym)}">${esc(sym)}</div>
         <div class="sh-title"><div class="n" style="font-size:22px">Close this trade?</div>
         <div class="w">${p ? esc(p.side + ' ' + p.qty) + (p.strategy ? ' · ' + esc(p.strategy) : '') + (p.price ? ' · @' + esc(p.price) : '') : esc(t.text.slice(0, 40))}</div></div></div>
-      <div class="sh-acts" style="margin-top:18px">
+      <label class="fld" for="close-text" style="margin-top:14px">📋 Paste the closing order (from TOS)</label>
+      <textarea class="inp close-paste" id="close-text" placeholder="SELL -1 VERTICAL SPX 100 (Weeklys) … @2.50 LMT"></textarea>
+      <label class="fld" for="close-date">Closing date</label>
+      <input class="inp" id="close-date" type="date" value="${todayISO()}">
+      ${resultBoxHtml(calcResult(t, '', todayISO()), true)}
+      <div class="sh-acts" style="margin-top:14px">
         <button class="btn" data-ans="no">Cancel</button>
-        <button class="btn bull" data-ans="yes"><span class="usd">$</span>Yes, close trade</button>
+        <button class="btn bull" data-ans="yes"><span class="usd">$</span>Close trade</button>
       </div>`);
+    // Pasting fills Profits and %Gain; typing in them works too (and typing a profit updates the %).
+    let typedProfit = false, typedPct = false, base = null;
+    const paint = ()=>{
+      const pr = numIn($('pl-profit').value), up = !(pr != null && pr < 0);
+      $('pl-box').classList.toggle('loss', !up); $('pl-plbl').textContent = up ? 'Profits:' : 'Loss:';
+      ['pl-pin','pl-cin'].forEach(k => { $(k).classList.toggle('up', up); $(k).classList.toggle('down', !up); });
+    };
+    const upd = ()=>{
+      const r = calcResult(t, $('close-text').value, $('close-date').value || todayISO()); base = r.base;
+      $('pl-dates').innerHTML = `${esc(shortDate(r.openISO))}<span class="pl-to"> TO </span>${esc(shortDate(r.closeISO))}`;
+      $('pl-cal').querySelector('.pc-n').textContent = r.days; $('pl-cal').querySelector('.pc-top').textContent = r.days === 1 ? 'DAY' : 'DAYS';
+      if(!typedProfit && r.profit != null) $('pl-profit').value = fmtMoney(r.profit);
+      if(!typedPct && r.pct != null) $('pl-pct').value = fmtPct(r.pct);
+      paint();
+    };
+    $('close-text').addEventListener('input', ()=>{ typedProfit = typedPct = false; upd(); });
+    $('close-date').addEventListener('change', upd);
+    $('pl-profit').addEventListener('input', ()=>{
+      typedProfit = true; const pr = numIn($('pl-profit').value);
+      if(!typedPct && base && pr != null) $('pl-pct').value = fmtPct(pr / base * 100);
+      paint();
+    });
+    $('pl-pct').addEventListener('input', ()=>{ typedPct = true; });
     sheetBody.onclick = e => {
       const b = e.target.closest('[data-ans]'); if(!b) return;
-      if(b.dataset.ans === 'yes'){ b.disabled = true; closeTradeNow(id); } else closeSheet();
+      if(b.dataset.ans === 'yes'){ b.disabled = true;
+        closeTradeNow(id, $('close-text').value.trim(), $('close-date').value || todayISO(), numIn($('pl-profit').value), numIn($('pl-pct').value)); }
+      else closeSheet();
     };
   }
-  async function closeTradeNow(id){
+  async function closeTradeNow(id, closeText, closeISO, profit, pct){
     if(offline()){ closeSheet(); toast('✈️', "You're offline", 'Closing a trade needs an internet connection.'); return; }
     const latest = await loadTrades(); if(latest.ok) trades = latest.data;
     const cur = trades.find(x => x.id === id); if(!cur) return;
     cur.closed = { ts: Date.now() };
+    if(closeText || closeISO){ const r = calcResult(cur, closeText, closeISO || todayISO());
+      Object.assign(cur.closed, { order: closeText || '', date: r.closeISO, days: r.days,
+        profit: profit !== undefined ? profit : r.profit, pct: pct !== undefined ? (pct == null ? null : Math.round(pct * 10) / 10) : r.pct }); }
     const ok = await saveTrades(trades);
     closeSheet(); renderTrades();
     toast('✓', 'Trade closed', ok ? 'Undo it under Manage this trade.' : "Couldn't reach the group yet.");
@@ -3299,9 +3419,12 @@
         return `<div class="sh-head"><div class="tt-badge k3d" style="${tickerStyle(p ? p.symbol : 'TRADE')}">${esc(p ? p.symbol : 'TRADE')}</div>
           <div class="sh-title"><div class="n" style="font-size:21px">${p ? esc(p.side + ' ' + p.qty) + (p.strategy ? ' · ' + esc(p.strategy) : '') : 'Trade'}</div>
           <div class="w">${p && p.price ? '@' + esc(p.price) + ' ' + esc(p.terms) + '<br>' : ''}📅 Trade date: <b>${esc(tradeDateText(t))}</b></div></div></div>`; })()}
-      <div class="tr-raw" style="font-size:13px;margin-top:12px;display:block;-webkit-line-clamp:unset;overflow:visible">${esc(t.text)}</div>
+      ${t.closed
+        ? `<div class="tr-raw" style="font-size:13px;margin-top:12px;display:block;-webkit-line-clamp:unset;overflow:visible;min-height:40px">${esc(t.closed.order || '')}</div>`
+        : `<div class="tr-raw" style="font-size:13px;margin-top:12px;display:block;-webkit-line-clamp:unset;overflow:visible">${esc(t.text)}</div>`}
       ${t.note ? `<div class="tr-note">“${esc(t.note)}”</div>` : ''}
       ${t.closed ? `<div class="tr-result" style="margin-top:8px">${resultText(t.closed)}</div>` : ''}
+      ${t.closed && t.closed.date ? resultBoxHtml({ openISO: tradeOpenISO(t), closeISO: t.closed.date, days: t.closed.days, profit: t.closed.profit, pct: t.closed.pct }) : ''}
       <div class="sh-acts"><button class="btn bull" data-act="copy">${COPY_SVG}Copy for TOS</button>
         ${t.closed ? '' : `<button class="btn" data-act="close"><span class="usd">$</span>Close Trade</button>`}</div>
       <button class="manage-toggle" data-act="toggle" aria-expanded="${!!opts.manage}"><span style="display:flex;gap:8px;align-items:center">${ICON.gear}Manage this trade</span>${ICON.chev}</button>
