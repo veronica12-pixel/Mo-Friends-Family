@@ -1577,7 +1577,7 @@
         <h3>How editing works</h3>
         <p class="help" style="margin:0;">Tap any friend's card, then <b>Manage</b> to edit, move the pin, or leave the group. Trades can be changed for 24 hours, pins and trips for 48 hours, then they lock so nothing gets changed by accident. Tap the lock button to unlock, make your change, and lock it again.</p>
       </div>
-    <div class="stamp-line" id="debug-stamp">build 2026-12-07-163</div>
+    <div class="stamp-line" id="debug-stamp">build 2026-12-07-164</div>
   </div>
 </div>
 <div id="print-area" aria-hidden="true"></div>
@@ -3425,7 +3425,9 @@
       ${t.note ? `<div class="tr-note">“${esc(t.note)}”</div>` : ''}
       ${t.closed ? `<div class="tr-result" style="margin-top:8px">${resultText(t.closed)}</div>` : ''}
       ${t.closed && t.closed.date ? resultBoxHtml({ openISO: tradeOpenISO(t), closeISO: t.closed.date, days: t.closed.days, profit: t.closed.profit, pct: t.closed.pct }) : ''}
-      <div class="sh-acts"><button class="btn bull" data-act="copy">${COPY_SVG}Copy for TOS</button>
+      <div class="sh-acts">${t.closed
+          ? (t.closed.order ? `<button class="btn bull" data-act="copy">${COPY_SVG}Copy closing order for TOS</button>` : '')
+          : `<button class="btn bull" data-act="copy">${COPY_SVG}Copy for TOS</button>`}
         ${t.closed ? '' : `<button class="btn" data-act="close"><span class="usd">$</span>Close Trade</button>`}</div>
       <button class="manage-toggle" data-act="toggle" aria-expanded="${!!opts.manage}"><span style="display:flex;gap:8px;align-items:center">${ICON.gear}Manage this trade</span>${ICON.chev}</button>
       <div class="manage ${opts.manage ? 'open' : ''}" id="manage">
@@ -3440,7 +3442,7 @@
     sheetBody.onclick = async e => {
       const b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
       const act = b.dataset.act;
-      if(act === 'copy'){ if(await copyText(t.text)) flashCopied(b, 'Copy for TOS'); else sheetMsg("Couldn't copy — press and hold the text instead.", 'error'); }
+      if(act === 'copy'){ if(await copyText(t.closed && t.closed.order ? t.closed.order : t.text)) flashCopied(b, 'Copy for TOS'); else sheetMsg("Couldn't copy — press and hold the text instead.", 'error'); }
       else if(act === 'toggle'){ const m = $('manage'); const open = !m.classList.contains('open'); m.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }
       else if(act === 'lock'){ unlocked.has(t.id) ? unlocked.delete(t.id) : unlocked.add(t.id); openTrade(t.id, { manage:true }); }
       else if(act === 'edit'){ openTradeEdit(t.id); }
