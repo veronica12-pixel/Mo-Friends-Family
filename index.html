@@ -1655,7 +1655,7 @@
         <h3>How editing works</h3>
         <p class="help" style="margin:0;">Tap any friend's card, then <b>Manage</b> to edit, move the pin, or leave the group. Trades can be changed for 24 hours, pins and trips for 48 hours, then they lock so nothing gets changed by accident. Tap the lock button to unlock, make your change, and lock it again.</p>
       </div>
-    <div class="stamp-line" id="debug-stamp">build 2026-12-08-178</div>
+    <div class="stamp-line" id="debug-stamp">build 2026-12-08-179</div>
   </div>
 </div>
 <div id="print-area" aria-hidden="true"></div>
@@ -4766,18 +4766,10 @@
       toast('📅', 'Meeting saved', ok ? 'Everyone in the group will see it.' : "Saved on this phone, but couldn't reach the group yet.");
     };
   }
-  // Tap "Zoom link coming soon": a small window to paste the link (editing must be unlocked).
+  // Tap "Zoom link coming soon": a small window to paste the link. No unlock needed to add it;
+  // changing a link that's already there still goes through Change the meeting (unlocked).
   function openAddZoomLink(){
     if(!meeting) return;
-    if(!allUnlocked){
-      openSheet(`<div class="sh-title"><div class="n">🎥 Zoom link</div><div class="w">The link for this meeting hasn't been added yet.</div></div>
-        <p class="help" style="margin:12px 0">To add it, unlock editing first.</p>
-        <div class="sh-acts"><button class="btn" data-z="no">Close</button><button class="btn bull" data-z="unlock">🔓 Unlock &amp; add link</button></div>`);
-      sheetBody.onclick = e => { const b = e.target.closest('[data-z]'); if(!b) return;
-        if(b.dataset.z === 'unlock'){ allUnlocked = true; renderGlobalLock(); renderTripManage(); renderMyPin(true); renderPinDelete(); renderMeeting(); openAddZoomLink(); }
-        else closeSheet(); };
-      return;
-    }
     openSheet(`<div class="sh-title"><div class="n">🎥 Add the Zoom link</div><div class="w">Paste the link for this meeting.</div></div>
       <form id="zl-form" style="margin-top:12px">
         <label class="fld" for="zl-link">Zoom link</label>
