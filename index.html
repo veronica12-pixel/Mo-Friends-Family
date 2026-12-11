@@ -547,7 +547,42 @@
   /* trades: drop-down add box + symbol buttons */
   #trade-copy-all[hidden]{ display:none !important; }
   /* Two lined-up columns: [Add new Trade | Symbol] over [Sort: Ticker Date | Year  Open/Closed] */
-  .trade-tools{ display:grid !important; grid-template-columns:47% 1fr; gap:8px !important; }
+  .trade-tools{ display:grid !important; grid-template-columns:41% minmax(0,auto) minmax(84px,1fr); gap:6px !important; }
+  .trade-tools #trade-drop{ font-size:12.5px !important; }
+  .trade-tools .search input{ padding-left:28px !important; }
+  .trade-tools .search svg{ left:9px !important; }
+  .trade-tools .st-filter{ height:30px; padding:0 9px !important; font-size:13px !important; font-weight:800; border-radius:20px !important; white-space:nowrap;
+    background:linear-gradient(180deg,#FFFFFF,#F4F1EA) !important; box-shadow:0 3px 0 #D6CCB4, 0 4px 6px rgba(0,0,0,.12) !important; color:#14251C !important; }
+  .trade-tools .st-filter.on-waiting{ background:#FEF9C3 !important; color:#854D0E !important; }
+  .trade-tools .st-filter.on-filled{ background:#DCFCE7 !important; color:#166534 !important; }
+  .trade-tools .st-filter.on-canceled{ background:#FFEDD5 !important; color:#9A3412 !important; }
+  /* status pill on each trade: yellow waiting, green filled, red canceled */
+  .st-pill{ display:inline-flex; align-items:center; gap:5px; margin-top:5px; padding:3px 9px; border-radius:14px; font-size:11px; font-weight:800; white-space:nowrap; cursor:pointer;
+    box-shadow:0 2px 0 rgba(0,0,0,.18); font-family:Inter,sans-serif; letter-spacing:0; text-transform:none; }
+  .st-pill i{ width:9px; height:9px; border-radius:50%; display:block; }
+  .st-pill.waiting{ background:#FEF9C3; color:#854D0E; } .st-pill.waiting i{ background:#FACC15; box-shadow:0 0 6px #FACC15; }
+  .st-pill.filled{ background:#DCFCE7; color:#166534; } .st-pill.filled i{ background:#22C55E; box-shadow:0 0 6px #22C55E; }
+  .st-pill.canceled{ background:#FFEDD5; color:#9A3412; } .st-pill.canceled i{ background:#F97316; box-shadow:0 0 6px #F97316; }
+  .st-pill:active{ transform:translateY(1px); box-shadow:none; }
+  /* canceled: the card fades, but the orange button stays bright */
+  .trw2.st-canceled{ background:#F3EFE6 !important; }
+  .trw2.st-canceled > :not(.trw2-right), .trw2.st-canceled .trw2-copy{ opacity:.5; }
+  .close-ask{ margin-top:14px; padding:12px; border-radius:14px; background:#FEF3C7; border:1.5px solid #F59E0B; }
+  .close-ask .ca-q{ font-weight:900; font-size:16px; text-align:center; color:#78350F; }
+  .undo-bar{ grid-column:1 / -1; display:flex; align-items:center; gap:8px; margin-top:8px; padding:7px 8px 7px 12px; border-radius:12px;
+    background:#14251C; color:#fff; font-size:13px; font-weight:700; }
+  .undo-bar .ub-t{ flex:1; }
+  .undo-bar button{ border:0; font:inherit; font-weight:800; border-radius:9px; padding:6px 10px; cursor:pointer; }
+  .undo-bar .ub-undo{ background:#FDE68A; color:#713F12; box-shadow:0 2px 0 #A16207; }
+  .undo-bar .ub-left{ font-variant-numeric:tabular-nums; opacity:.8; margin-left:2px; }
+  .undo-bar .ub-ok{ background:#fff; color:#14251C; box-shadow:0 2px 0 #9CA3AF; }
+  .st-undo{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:10px; font-size:12px; font-weight:700; color:var(--ink-soft); }
+  .st-undo .st-pill{ margin:0; border:0; font:inherit; font-weight:800; font-size:11.5px; }
+  .st-choices{ display:grid; gap:10px; margin-top:14px; }
+  .st-choices .st-pill{ font-size:16px; padding:12px 14px; justify-content:center; border-radius:14px; margin:0; border:0; box-shadow:0 3px 0 rgba(0,0,0,.2); }
+  .st-choices .st-pill i{ width:13px; height:13px; }
+  .st-choices .st-pill.all{ background:#fff; color:#14251C; }
+  .st-choices .st-pill.cur{ outline:3px solid #14251C; outline-offset:2px; }
   .trade-tools #trade-drop{ width:100%; justify-content:center; height:30px; padding:0 8px !important; font-size:13px !important; border-radius:20px !important; }
   .trade-tools .search input{ height:30px; padding-top:0 !important; padding-bottom:0 !important; font-size:13px !important; border-radius:20px !important; }
   .trade-tools .search svg{ width:14px !important; height:14px !important; }
@@ -622,6 +657,7 @@
   @media (max-width:340px){ #member-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
 
   #member-grid .empty{ grid-column:1/-1; color:#3B2A12; font-family:'Caveat',cursive; font-size:22px; padding:20px 6px; }
+  .note-badge{ display:inline-block; margin-left:3px; font-size:1.05em; line-height:1; vertical-align:-1px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.2)); }
   .note{ position:relative; min-width:0; padding:11px 3px 6px; border:none; text-align:center; cursor:pointer;
     display:flex; flex-direction:column; align-items:center; gap:2px; box-shadow:2px 4px 6px rgba(0,0,0,0.35);
     background-image:linear-gradient(180deg, rgba(255,255,255,0.3), rgba(0,0,0,0.03)); }
@@ -634,8 +670,8 @@
   .note-pat.bull b{ color:#15803D; } .note-pat.bear b{ color:#B91C1C; } .note-pat.flat b{ color:#555; }
   .note-pin{ position:absolute; top:-5px; left:50%; width:10px; height:10px; border-radius:50%; transform:translateX(-50%);
     background:radial-gradient(circle at 35% 35%, #fff 0 12%, var(--pc) 32%, #000 150%); box-shadow:1px 3px 3px rgba(0,0,0,0.4); }
-  .note-name{ font-family:'Caveat',cursive; font-weight:700; font-size:14.5px; line-height:1; color:#2B2B2B; word-break:normal; overflow-wrap:normal; display:block; width:100%; }
-  .note-city{ font-family:'Caveat',cursive; font-size:10.5px; line-height:1.1; color:#4A4A4A; display:block; width:100%; word-break:normal; overflow-wrap:normal; }
+  .note-name{ font-family:'Caveat',cursive; font-weight:700; font-size:14.5px; line-height:1; color:#2B2B2B; word-break:normal; overflow-wrap:normal; display:block; width:100%; white-space:nowrap; }
+  .note-city{ font-family:'Caveat',cursive; font-size:10.5px; line-height:1.1; color:#4A4A4A; display:block; width:100%; word-break:normal; overflow-wrap:normal; white-space:nowrap; }
   .note-city .sb-flag{ display:block; width:16px; height:11px; margin:2px auto 0; }
   .note-crown{ position:absolute; top:-15px; left:-9px; width:30px; height:23px; transform:rotate(-24deg); z-index:3;
     filter:drop-shadow(0 2px 2px rgba(0,0,0,0.4)); pointer-events:none; }
@@ -735,6 +771,14 @@
   .trw2-copy svg{ width:13px; height:13px; }
   .trw2-state.open{ background:linear-gradient(180deg,#4ADE80,#16A34A); border:1px solid #0F6B33; color:#fff; letter-spacing:.05em;
     box-shadow:0 3px 0 #0F6B33, 0 4px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.45); text-shadow:0 1px 1px rgba(0,0,0,0.25); }
+  /* OPEN, WAITING, CANCELED and CLOSED buttons all the same size */
+  .trw2-btns .trw2-state{ width:76px; min-width:76px; padding:0 4px; box-sizing:border-box; }
+  .trw2-btns .trw2-state b{ font-size:10.5px; letter-spacing:.03em; line-height:1.15; }
+  .trw2-state.waiting{ background:linear-gradient(180deg,#FDE68A,#FACC15); border:1px solid #A16207; color:#713F12; cursor:pointer;
+    box-shadow:0 3px 0 #A16207, 0 4px 6px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,.6); }
+  .trw2-state.canceled{ background:linear-gradient(180deg,#FDBA74,#EA580C); border:1px solid #9A3412; color:#fff; cursor:pointer;
+    box-shadow:0 3px 0 #9A3412, 0 4px 6px rgba(0,0,0,0.15); }
+  .trw2-state.waiting:active, .trw2-state.canceled:active{ transform:translateY(2px); box-shadow:none; }
   .trw2-state.open:active{ transform:translateY(2px); box-shadow:0 1px 0 #0F6B33; }
   .trw2-state.closed{ background:linear-gradient(180deg,#F87171,#DC2626); border:1px solid #991B1B; color:#fff; cursor:default;
     box-shadow:0 3px 0 #991B1B, 0 4px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35); text-shadow:0 1px 1px rgba(0,0,0,0.25); }
@@ -997,6 +1041,11 @@
   .btn.big{ padding:16px; font-size:17px; }
   .linkbtn{ background:none; border:none; padding:10px 2px 2px; color:var(--ocean); font-weight:700; font-size:14px; text-decoration:underline; text-align:left; }
   .mp-zip{ display:flex; gap:8px; margin-top:8px; } .mp-zip .inp{ flex:1; min-width:0; } .mp-zip .btn{ flex-shrink:0; }
+  /* one row: ZIP code | Country | Add pin */
+  .mp-zip3{ gap:5px; } .mp-zip3 #mp-zip{ flex:0 0 27%; padding-left:9px; padding-right:4px; font-size:14px; }
+  .mp-zip3 .cc-pick{ flex:1 1 0; min-width:0; padding-left:6px; padding-right:18px; font-size:13.5px; font-weight:600; letter-spacing:-.01em; text-overflow:ellipsis; background-position:right 5px center; }
+  .mp-zip3 .btn{ padding-left:10px; padding-right:10px; font-size:14px; }
+  .mp-zip .cc-pick{ flex:1; font-weight:700; }
   .mp-other{ margin-top:16px; padding-top:12px; border-top:1px dashed var(--line); }
 
   /* Settings: each section is a pastel 3D button that drops open; one open at a time */
@@ -1365,6 +1414,7 @@
       </div>
       <div class="trade-tools">
         <button class="btn bull" id="trade-drop" aria-expanded="false">＋ Add new Trade <span class="caret">▾</span></button>
+        <button class="btn st-filter" id="st-filter" aria-label="Show trades by status">🚦 <span id="st-filter-l">Status</span> <span class="caret">▾</span></button>
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input class="inp" id="trade-search" type="search" placeholder="Symbol" autocomplete="off">
@@ -1566,7 +1616,8 @@
             <li>Type a symbol in the search box to find a trade.</li>
             <li><b>Sort:</b> Ticker (A&ndash;Z), Date (tap again to flip newest &darr; / oldest &uarr;), the <b>year</b> button (2026 onward, or All), or 🟢 Open / 🔴 Closed.</li>
             <li><b>🏆 Profit &amp; Loss</b> at the bottom of Trades shows your wins, losses, win rate and net profit for the year.</li>
-            <li>Tap <b>OPEN</b> to close a trade: paste the closing order from TOS to see the days in the trade, the profit and the % gain. It turns red <b>CLOSED</b>. Tap a trade to edit, reopen or delete it.</li>
+            <li>Each trade has a status button: 🟡 <b>Waiting to fill</b> (new trades), 🟢 <b>Trade filled</b>, 🟠 <b>Canceled trade</b>, 🔴 <b>Trade closed</b>. Tap yellow or orange to change it; <b>🚦 Status</b> at the top shows one kind only.</li>
+            <li>Tap <b>TRADE FILLED</b> to close a trade: paste the closing order from TOS to see the days in the trade, the profit and the % gain. It turns red <b>CLOSED</b>. Tap a trade to edit, reopen or delete it.</li>
           </ul>
         </div>
         <div class="hs">
@@ -1655,7 +1706,7 @@
         <h3>How editing works</h3>
         <p class="help" style="margin:0;">Tap any friend's card, then <b>Manage</b> to edit, move the pin, or leave the group. Trades can be changed for 24 hours, pins and trips for 48 hours, then they lock so nothing gets changed by accident. Tap the lock button to unlock, make your change, and lock it again.</p>
       </div>
-    <div class="stamp-line" id="debug-stamp">build 2026-12-08-179</div>
+    <div class="stamp-line" id="debug-stamp">build 2026-12-11-185</div>
   </div>
 </div>
 <div id="print-area" aria-hidden="true"></div>
@@ -1870,7 +1921,24 @@
      ZIP / postal-code lookup (same three-step lookup as before)
      ===================================================================== */
   // ---------- Postal code parsing (US ZIP or Canadian postal code) ----------
-  function classifyPostalInput(raw){
+  // Countries the postal-code lookup knows. US and Canada are checked by shape; the others are
+  // taken as typed (Italy's CAP is 5 digits like a US ZIP, so the country has to be picked).
+  const POSTAL_COUNTRIES = [['us','🇺🇸','United States'],['ca','🇨🇦','Canada'],['it','🇮🇹','Italy'],['mx','🇲🇽','Mexico'],['gb','🇬🇧','United Kingdom'],
+    ['de','🇩🇪','Germany'],['fr','🇫🇷','France'],['es','🇪🇸','Spain'],['pt','🇵🇹','Portugal'],['ch','🇨🇭','Switzerland'],
+    ['nl','🇳🇱','Netherlands'],['in','🇮🇳','India'],['br','🇧🇷','Brazil'],['au','🇦🇺','Australia'],['jp','🇯🇵','Japan']];
+  const countrySelectHtml = (id, cur) => `<select class="inp cc-pick" id="${id}" aria-label="Country">${POSTAL_COUNTRIES.map(([c, f, n]) =>
+    `<option value="${c}"${c === (cur || 'us') ? ' selected' : ''}>${f} ${n}</option>`).join('')}</select>`;
+  function classifyPostalInput(raw, cc){
+    cc = String(cc || '').toLowerCase();
+    if(cc && cc !== 'us' && cc !== 'ca'){
+      const t = String(raw || '').trim().toUpperCase();
+      if(!/^[A-Z0-9][A-Z0-9 \-]{1,9}$/.test(t)) return null;
+      return { country: cc, code: cc === 'gb' ? t.split(/\s+/)[0] : t.replace(/\s+/g, '') };
+    }
+    const r = classifyUSCA(raw);
+    return r && (!cc || r.country === cc) ? r : null;
+  }
+  function classifyUSCA(raw){
     const val = raw.trim().toUpperCase().replace(/\s+/g, '');
     if(/^\d{5}$/.test(val)) return { country: 'us', code: val };
     // Zippopotam only resolves Canada at the 3-character FSA level, so a
@@ -2048,11 +2116,21 @@
   };
   function isSaneCoord(country, lat, lon){
     const b = COUNTRY_SANE_BOUNDS[country];
+    if(!b && country && country !== 'us' && country !== 'ca') return isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
     if(!b || typeof lat !== 'number' || typeof lon !== 'number' || isNaN(lat) || isNaN(lon)) return false;
     return lat >= b.latMin && lat <= b.latMax && lon >= b.lonMin && lon <= b.lonMax;
   }
 
+  // Some postal lookups return a city with neighborhoods, e.g. "Calgary (Oak Ridge / Haysboro / Kingsland)".
+  // Keep just the city name: "Calgary".
+  const cleanCity = c => String(c || '').split(/\s*[(\/,;]/)[0].trim() || String(c || '').trim();
   async function geocodeLocation(parsed){
+    const r = await geocodeLocationRaw(parsed);
+    if(r && r.city) r.city = cleanCity(r.city);
+    if(r && parsed.country !== 'us' && parsed.country !== 'ca'){ r.state = ''; r.country = parsed.country.toUpperCase(); }
+    return r;
+  }
+  async function geocodeLocationRaw(parsed){
     try{
       // Guard against a live fetch that hangs instead of failing outright —
       // some sandboxes silently block requests without ever rejecting the
@@ -2117,7 +2195,7 @@
             : (CA_PROVINCE_NAME_TO_ABBR[addr.state] || '');
           const lat = parseFloat(hit.lat);
           const lon = parseFloat(hit.lon);
-          if(stateAbbr && isSaneCoord(parsed.country, lat, lon)){
+          if((stateAbbr || (parsed.country !== 'us' && parsed.country !== 'ca')) && isSaneCoord(parsed.country, lat, lon)){
             return {
               city: cityName,
               state: stateAbbr,
@@ -2167,8 +2245,11 @@
   function repairInsaneCoords(pinList){
     let changed = false;
     pinList.forEach(p=>{
+      // tidy long city names saved before (Calgary (Oak Ridge / …) → Calgary)
+      if(p.city && cleanCity(p.city) !== p.city){ p.city = cleanCity(p.city); changed = true; }
+      if(p.exact) return;   // exact (GPS) pins keep their spot
       if(isSaneCoord((p.country || '').toLowerCase(), p.lat, p.lon)) return;
-      const parsed = p.zip ? classifyPostalInput(p.zip) : null;
+      const parsed = p.zip ? classifyPostalInput(p.zip, String(p.country || 'US').toLowerCase()) : null;
       if(!parsed) return;
       let fixed = null;
       if(parsed.country === 'us'){
@@ -2739,6 +2820,28 @@
   /* =====================================================================
      Lists: calendar cards (members), playing cards (trips), ticker
      ===================================================================== */
+  // Post-it: first name only (plus a last-name initial when two friends share a first name),
+  // and one short place line: "Calgary (Oak Ridge / Haysboro …), AB" → "Calgary, AB".
+  function noteName(p){
+    const parts = String(p.name || '').trim().split(/\s+/), first = parts[0] || '';
+    const twins = pins.filter(o => String(o.name || '').trim().split(/\s+/)[0].toLowerCase() === first.toLowerCase()).length > 1;
+    return twins && parts[1] ? first + ' ' + parts[1][0].toUpperCase() : first;
+  }
+  // Friends outside the US get a little badge in the corner of their post-it: a red maple leaf for Canada,
+  // the country's flag for everyone else.
+  function noteBadge(p){
+    const cc = String(p.country || 'US').toUpperCase();
+    if(cc === 'US' || cc === 'USA' || cc.length !== 2) return '';
+    return `<span class="note-badge" aria-label="${cc === 'CA' ? 'Canada' : esc(cc)}">${cc === 'CA' ? '🍁' : flagEmoji(cc)}</span>`;
+  }
+  function noteCity(p){
+    const city = String(p.city || '').split(/\s*[(\/,;]/)[0].trim();
+    let tail = p.state || '';
+    if(!tail && p.country && !/^(US|USA)$/i.test(p.country)){   // abroad with no state: show the country
+      try{ tail = new Intl.DisplayNames(['en'], { type:'region' }).of(String(p.country).toUpperCase()) || ''; }catch(e){ tail = p.country; }
+    }
+    return city + (tail ? (city ? ', ' : '') + tail : '');
+  }
   function renderMembers(){
     const q = $('member-search').value.trim().toLowerCase();
     assignPatterns();
@@ -2758,8 +2861,8 @@
         <span class="note-pin">${pinSvg(c, 14)}</span>
         ${isMine(p.id) ? '<i class="note-you">YOU</i>' : ''}
         ${String(p.name || '').trim().toLowerCase() === 'mo' ? '<svg class="note-crown" viewBox="0 0 64 48" aria-label="Group leader" role="img"><path d="M6 40 L4 12 L18 24 L32 4 L46 24 L60 12 L58 40 Z" fill="#F5C542" stroke="#8A5A0B" stroke-width="3" stroke-linejoin="round"/><rect x="6" y="36" width="52" height="8" rx="2" fill="#E0A526" stroke="#8A5A0B" stroke-width="3"/><circle cx="4" cy="12" r="4" fill="#FDE68A" stroke="#8A5A0B" stroke-width="2"/><circle cx="32" cy="4" r="4" fill="#FDE68A" stroke="#8A5A0B" stroke-width="2"/><circle cx="60" cy="12" r="4" fill="#FDE68A" stroke="#8A5A0B" stroke-width="2"/><circle cx="32" cy="27" r="4.5" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5"/><circle cx="18" cy="31" r="3" fill="#2563EB"/><circle cx="46" cy="31" r="3" fill="#16A34A"/></svg>' : ''}
-        <span class="note-name">${esc(p.name)}</span>
-        <span class="note-city">${esc(p.city || '')}${p.state ? ', ' + esc(p.state) : ''}</span>
+        <span class="note-name">${esc(noteName(p))}</span>
+        <span class="note-city">${esc(noteCity(p))}${noteBadge(p)}</span>
         ${tr ? `<span class="note-trip" data-trip="${esc(tr.id)}" role="button" aria-label="${esc(p.name)} is in ${esc(tr.city)} — show on map">${tripIco(tr)} ${esc(tr.city)}</span>` : ''}
       </button>`;
     }).join('');
@@ -2950,8 +3053,10 @@
       <form id="edit-form" autocomplete="off">
         <label class="fld" for="ed-name">Name</label>
         <input class="inp" id="ed-name" maxlength="40" value="${esc(p.name === 'Anonymous' ? '' : p.name)}">
-        <label class="fld" for="ed-zip">ZIP or postal code</label>
-        <input class="inp" id="ed-zip" maxlength="7" autocapitalize="characters" value="${esc(p.zip || '')}">
+        <label class="fld" for="ed-zip">ZIP code</label>
+        <input class="inp" id="ed-zip" maxlength="10" autocapitalize="characters" placeholder="Type the ZIP code" value="${esc(p.zip || '')}">
+        <label class="fld" for="ed-cc">Country</label>
+        ${countrySelectHtml('ed-cc', String(p.country || 'US').toLowerCase())}
         <p class="privacy">${p.exact ? 'Changing the ZIP moves the pin back to the middle of that ZIP. You can move it to the house again afterwards.' : ''}</p>
         <div class="sh-acts"><button type="button" class="btn" id="ed-cancel">Cancel</button><button type="submit" class="btn bull" id="ed-save">Save</button></div>
         <div class="status" id="sheet-status"></div>
@@ -2963,11 +3068,12 @@
       if(offline()) return sheetMsg("You're offline — changes need an internet connection.", 'error');
       const name = $('ed-name').value.trim() || 'Anonymous';
       const zipRaw = $('ed-zip').value.trim();
-      const zipChanged = zipRaw.toUpperCase().replace(/\s+/g,'') !== String(p.zip || '').toUpperCase().replace(/\s+/g,'');
+      const edCc = $('ed-cc').value;
+      const zipChanged = zipRaw.toUpperCase().replace(/\s+/g,'') !== String(p.zip || '').toUpperCase().replace(/\s+/g,'') || edCc !== String(p.country || 'US').toLowerCase();
       let geo = null;
       if(zipChanged){
-        const parsed = classifyPostalInput(zipRaw);
-        if(!parsed) return sheetMsg('Please enter a 5-digit US ZIP or a Canadian postal code.', 'error');
+        const parsed = classifyPostalInput(zipRaw, edCc);
+        if(!parsed) return sheetMsg(edCc === 'us' ? 'Please enter a 5-digit ZIP.' : edCc === 'ca' ? 'Please enter a Canadian postal code.' : 'Please type the postal code.', 'error');
         $('ed-save').disabled = true; sheetMsg('Finding that ZIP…');
         try{ geo = await geocodeLocation(parsed); }catch(err){ $('ed-save').disabled = false; return sheetMsg("Couldn't find that code — check it and try again.", 'error'); }
       }
@@ -3200,6 +3306,42 @@
     const k = tickerKey(sym);
     return tickerColors[k] || RAINBOW[tickerHash(k)];
   }
+  /* ---------- Order status: Waiting to fill (yellow) · Filled (green) · Canceled (red) ---------- */
+  const ST = { waiting:'Waiting to fill', filled:'Trade filled', canceled:'Canceled trade' };
+  // Trades saved before statuses existed count as Filled; new trades start as Waiting to fill.
+  const tradeStatus = t => t.closed ? 'filled' : (ST[t.status] ? t.status : 'filled');
+  const statusPill = t => { const k = tradeStatus(t); return `<span class="st-pill ${k}" data-st="${esc(t.id)}" role="button" aria-label="Status: ${ST[k]} — tap to change"><i></i>${ST[k]}</span>`; };
+  let statusFilter = '';
+  try{ statusFilter = localStorage.getItem('moFriendsStatusFilter') || ''; }catch(e){}
+  function paintStatusFilter(){
+    const b = $('st-filter'); if(!b) return;
+    b.classList.remove('on-waiting', 'on-filled', 'on-canceled'); if(statusFilter) b.classList.add('on-' + statusFilter);
+    $('st-filter-l').textContent = statusFilter ? { waiting:'Waiting', filled:'Filled', canceled:'Canceled' }[statusFilter] : 'Status';
+  }
+  function openStatusFilter(){
+    openSheet(`<div class="sh-title"><div class="n">🚦 Show trades by status</div></div>
+      <div class="st-choices">
+        <button class="st-pill all${!statusFilter ? ' cur' : ''}" data-f="">All trades</button>
+        ${Object.keys(ST).map(k => `<button class="st-pill ${k}${statusFilter === k ? ' cur' : ''}" data-f="${k}"><i></i>${ST[k]}</button>`).join('')}
+      </div>`);
+    sheetBody.onclick = e => { const b = e.target.closest('[data-f]'); if(!b) return;
+      statusFilter = b.dataset.f; try{ localStorage.setItem('moFriendsStatusFilter', statusFilter); }catch(e){}
+      closeSheet(); paintStatusFilter(); renderTrades(); };
+  }
+  function openStatusPicker(id){
+    const t = trades.find(x => x.id === id); if(!t) return;
+    const cur = tradeStatus(t), p = parseTOS(t.text.split('\n')[0]);
+    openSheet(`<div class="sh-title"><div class="n">🚦 ${esc(p ? p.symbol : 'Trade')} order status</div></div>
+      <div class="st-choices">${Object.keys(ST).map(k => `<button class="st-pill ${k}${cur === k ? ' cur' : ''}" data-s="${k}"><i></i>${ST[k]}</button>`).join('')}</div>
+      <div class="status" id="sheet-status"></div>`);
+    sheetBody.onclick = e => { const b = e.target.closest('[data-s]'); if(b) setTradeStatus(id, b.dataset.s); };
+  }
+  async function setTradeStatus(id, k){
+    if(offline()) return sheetMsg("You're offline — this needs an internet connection.", 'error');
+    const latest = await loadTrades(); if(latest.ok) trades = latest.data;
+    const x = trades.find(y => y.id === id); if(!x) return closeSheet();
+    x.status = k; await saveTrades(trades); closeSheet(); renderTrades();
+  }
   function tradeCardHtml(t){
     const p = parseTOS(t.text.split('\n')[0]);
     const side = p ? p.side.toLowerCase() : 'other';
@@ -3207,16 +3349,19 @@
     const d = new Date(t.ts || Date.now());
     const day = d.toLocaleDateString(undefined, { month:'short', day:'numeric' });
     const time = d.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' });
-    return `<div class="trw2 ${side}${t.closed ? ' closed' : ''}" data-id="${esc(t.id)}" role="button" tabindex="0" aria-label="${esc(sym)} trade, ${esc(day)}">
+    return `<div class="trw2 ${side}${t.closed ? ' closed' : ''}${!t.closed && tradeStatus(t) === 'canceled' ? ' st-canceled' : ''}" data-id="${esc(t.id)}" role="button" tabindex="0" aria-label="${esc(sym)} trade, ${esc(day)}">
       <span class="trw-sym k3d" style="${tickerStyle(sym)}">${esc(sym)}</span>
       <span class="trw2-day"><b>${esc(tradeDateText(t, { month:'short', day:'numeric' }))}</b><small>${esc(tradeDateText(t, { weekday:'short' }) + ' · ' + tradeDateText(t, { year:'numeric' }))}</small></span>
       <div class="trw2-right">
         <div class="trw2-btns">
           <span class="trw2-copy" data-copy="${esc(t.id)}" role="button" aria-label="Copy the ${esc(sym)} trade">${COPY_SVG}Copy</span>
-          ${t.closed ? `<span class="trw2-state closed"><b>✓ CLOSED</b><small>on ${esc((t.closed.date ? (([y, m, d]) => new Date(y, m - 1, d))(t.closed.date.split('-').map(Number)) : new Date(t.closed.ts || Date.now())).toLocaleDateString(undefined, { month:'short', day:'numeric' }))}</small></span>` : `<span class="trw2-state open" data-close="${esc(t.id)}" role="button" aria-label="${esc(sym)} trade is open — tap to close it"><b>OPEN</b><small>tap to close</small></span>`}
+          ${t.closed ? `<span class="trw2-state closed"><b>TRADE</b><b>CLOSED</b></span>` : tradeStatus(t) === 'waiting' ? `<span class="trw2-state waiting" data-st="${esc(t.id)}" role="button" aria-label="${esc(sym)} order is waiting to fill — tap to change"><b>WAITING</b><b>TO FILL</b></span>`
+          : tradeStatus(t) === 'canceled' ? `<span class="trw2-state canceled" data-st="${esc(t.id)}" role="button" aria-label="${esc(sym)} order was canceled — tap to change"><b>CANCELED</b><b>TRADE</b></span>`
+          : `<span class="trw2-state open" data-close="${esc(t.id)}" role="button" aria-label="${esc(sym)} trade filled — tap to close it"><b>TRADE</b><b>FILLED</b></span>`}
         </div>
       </div>
       <div class="trw2-tos">${esc(t.text)}</div>
+      ${undoBarHtml(t)}
     </div>`;
   }
   function shortPosted(ts){
@@ -3295,14 +3440,15 @@
       <div class="sh-head"><div class="tt-badge k3d" style="${tickerStyle(sym)}">${esc(sym)}</div>
         <div class="sh-title"><div class="n" style="font-size:22px">Close this trade?</div>
         <div class="w">${p ? esc(p.side + ' ' + p.qty) + (p.strategy ? ' · ' + esc(p.strategy) : '') + (p.price ? ' · @' + esc(p.price) : '') : esc(t.text.slice(0, 40))}</div></div></div>
-      <label class="fld" for="close-text" style="margin-top:14px">📋 Paste the closing order (from TOS)</label>
+      <div class="st-undo">Not filled? <button type="button" class="st-pill waiting" data-ss="waiting"><i></i>Waiting to fill</button> <button type="button" class="st-pill canceled" data-ss="canceled"><i></i>Canceled trade</button></div>
+      <label class="fld" for="close-text" style="margin-top:10px">📋 Paste the closing order (from TOS)</label>
       <textarea class="inp close-paste" id="close-text" placeholder="SELL -1 VERTICAL SPX 100 (Weeklys) … @2.50 LMT"></textarea>
       <label class="fld" for="close-date">Closing date</label>
       <input class="inp" id="close-date" type="date" value="${todayISO()}">
       ${resultBoxHtml(calcResult(t, '', todayISO()), true)}
-      <div class="sh-acts" style="margin-top:14px">
+      <div class="sh-acts" id="close-acts" style="margin-top:14px">
         <button class="btn" data-ans="no">Cancel</button>
-        <button class="btn bull" data-ans="yes"><span class="usd">$</span>Close trade</button>
+        <button class="btn bull" data-ans="ask"><span class="usd">$</span>Close trade</button>
       </div>`);
     // Pasting fills Profits and %Gain; typing in them works too (and typing a profit updates the %).
     let typedProfit = false, typedPct = false, base = null;
@@ -3328,7 +3474,18 @@
     });
     $('pl-pct').addEventListener('input', ()=>{ typedPct = true; });
     sheetBody.onclick = e => {
+      const ss = e.target.closest('[data-ss]'); if(ss){ setTradeStatus(id, ss.dataset.ss); return; }
       const b = e.target.closest('[data-ans]'); if(!b) return;
+      // Ask once more before closing
+      if(b.dataset.ans === 'ask'){
+        $('close-acts').outerHTML = `<div class="close-ask" id="close-acts"><div class="ca-q">Do you really want to close this trade?</div>
+          <div class="sh-acts" style="margin-top:10px"><button class="btn" data-ans="back">No, keep it open</button><button class="btn bull" data-ans="yes">✓ Yes, close it</button></div></div>`;
+        $('close-acts').scrollIntoView({ block:'nearest', behavior:'smooth' }); return;
+      }
+      if(b.dataset.ans === 'back'){
+        $('close-acts').outerHTML = `<div class="sh-acts" id="close-acts" style="margin-top:14px"><button class="btn" data-ans="no">Cancel</button><button class="btn bull" data-ans="ask"><span class="usd">$</span>Close trade</button></div>`;
+        return;
+      }
       if(b.dataset.ans === 'yes'){ b.disabled = true;
         closeTradeNow(id, $('close-text').value.trim(), $('close-date').value || todayISO(), numIn($('pl-profit').value), numIn($('pl-pct').value)); }
       else closeSheet();
@@ -3343,9 +3500,44 @@
       Object.assign(cur.closed, { order: closeText || '', date: r.closeISO, days: r.days,
         profit: profit !== undefined ? profit : r.profit, pct: pct !== undefined ? (pct == null ? null : Math.round(pct * 10) / 10) : r.pct }); }
     const ok = await saveTrades(trades);
+    undoAdd(id);
     closeSheet(); renderTrades();
-    toast('✓', 'Trade closed', ok ? 'Undo it under Manage this trade.' : "Couldn't reach the group yet.");
   }
+  /* ---------- Undo a close: for 5 minutes on this phone, until OK is tapped ---------- */
+  const UNDO_MS = 5 * 60 * 1000;
+  let undoList = {};
+  try{ undoList = JSON.parse(localStorage.getItem('moFriendsUndoClose') || '{}') || {}; }catch(e){}
+  const undoSave = ()=>{ try{ localStorage.setItem('moFriendsUndoClose', JSON.stringify(undoList)); }catch(e){} };
+  function undoAdd(id){ undoList[id] = Date.now(); undoSave(); undoTick(); }
+  function undoLeft(id){ const t0 = undoList[id]; if(!t0) return 0; const left = UNDO_MS - (Date.now() - t0); if(left <= 0){ delete undoList[id]; undoSave(); return 0; } return left; }
+  const mmss = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function undoBarHtml(t){
+    const left = t.closed ? undoLeft(t.id) : 0; if(!left) return '';
+    return `<div class="undo-bar" data-undo-row="${esc(t.id)}"><span class="ub-t">✓ Trade closed</span>
+      <button class="ub-undo" data-undo="${esc(t.id)}">↩ Undo <span class="ub-left">${mmss(left)}</span></button>
+      <button class="ub-ok" data-undo-ok="${esc(t.id)}">OK</button></div>`;
+  }
+  let undoTimer = null;
+  function undoTick(){
+    clearInterval(undoTimer);
+    undoTimer = setInterval(()=>{
+      let any = false;
+      document.querySelectorAll('[data-undo-row]').forEach(el => {
+        const left = undoLeft(el.dataset.undoRow);
+        if(left){ any = true; const l = el.querySelector('.ub-left'); if(l) l.textContent = mmss(left); } else el.remove();
+      });
+      if(!any && !Object.keys(undoList).length) clearInterval(undoTimer);
+    }, 1000);
+  }
+  async function undoClose(id){
+    if(offline()) return;
+    const latest = await loadTrades(); if(latest.ok) trades = latest.data;
+    const cur = trades.find(x => x.id === id);
+    if(cur){ delete cur.closed; cur.status = 'filled'; await saveTrades(trades); }
+    delete undoList[id]; undoSave(); renderTrades();
+  }
+  function undoOk(id){ delete undoList[id]; undoSave(); const el = document.querySelector(`[data-undo-row="${CSS.escape(id)}"]`); if(el) el.remove(); }
+  if(Object.keys(undoList).length) undoTick();
   /* ---------- Wins & Losses: closed trades that have a profit or loss added ---------- */
   function closedYear(t){ return (t.closed && t.closed.date ? t.closed.date : (t.closed && t.closed.ts ? isoDay(new Date(t.closed.ts)) : '')).slice(0, 4); }
   const plYears = ()=> [...new Set([...trades.filter(t => t.closed).map(closedYear).filter(Boolean), String(new Date().getFullYear())])].sort();
@@ -3415,7 +3607,7 @@
     // Newest trade date first (the date picked when adding it); same day → most recently added first.
     const day = t => t.date || (t.ts ? new Date(t.ts - new Date(t.ts).getTimezoneOffset() * 60000).toISOString().slice(0, 10) : '');
     return [...trades].sort((a,b)=> day(b).localeCompare(day(a)) || (b.ts||0) - (a.ts||0))
-      .filter(t => (!q || (t.text + ' ' + (t.note||'')).toLowerCase().includes(q)) && (!yr || tradeYear(t) === yr));
+      .filter(t => (!q || (t.text + ' ' + (t.note||'')).toLowerCase().includes(q)) && (!yr || tradeYear(t) === yr) && (!statusFilter || tradeStatus(t) === statusFilter));
   }
   // How the list is sorted: open/closed groups (default), newest date first, or ticker A–Z.
   let tradeSort = 'status';
@@ -3496,9 +3688,16 @@
   }
   $('trade-drop').addEventListener('click', ()=> setTradeDrop($('trade-drop-panel').hidden));
   $('trade-x').addEventListener('click', ()=> setTradeDrop(false));
+  $('st-filter').addEventListener('click', openStatusFilter); paintStatusFilter();
   $('trade-list').addEventListener('click', async e => {
     const cl = e.target.closest('[data-close]');
     if(cl){ e.stopPropagation(); openCloseTrade(cl.dataset.close); return; }
+    const st = e.target.closest('[data-st]');
+    if(st){ e.stopPropagation(); openStatusPicker(st.dataset.st); return; }
+    const un = e.target.closest('[data-undo]');
+    if(un){ e.stopPropagation(); un.disabled = true; undoClose(un.dataset.undo); return; }
+    const uo = e.target.closest('[data-undo-ok]');
+    if(uo){ e.stopPropagation(); undoOk(uo.dataset.undoOk); return; }
     const c = e.target.closest('[data-copy]');
     if(c){
       e.stopPropagation();
@@ -3529,7 +3728,7 @@
     const now = Date.now();
     parts.forEach((text, i) => {
       const id = 't_' + now + '_' + i + '_' + Math.random().toString(36).slice(2,6);
-      trades.push({ id, text, note, date: tdate, ts: now + i });
+      trades.push({ id, text, note, date: tdate, ts: now + i, status:'waiting' });
       addMine(id);
     });
     const ok = await saveTrades(trades);
@@ -4148,7 +4347,7 @@
   const newPinId = () => 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
   function mpMsg(msg, type){ const s = $('mp-status'); if(s) setStatus(s, msg, type); }
 
-  let mpDraft = null, mpZipDraft = '', mpZipOpen = false, mpSig = '', mpBusy = false;
+  let mpDraft = null, mpZipDraft = '', mpZipOpen = false, mpSig = '', mpBusy = false, mpCcDraft = 'us';
 
   function renderMyPin(force){
     const el = $('mypin'); if(!el) return;
@@ -4187,8 +4386,8 @@
       <button class="btn bull block big" data-mp="gps" style="margin-top:0">${pinIco()}Put my pin near home</button>
       <p class="privacy">Tap it while you're at home. Your phone asks once &mdash; tap <b>Allow</b>.</p>
       ${mpZipOpen
-        ? `<div class="mp-zip"><input class="inp" id="mp-zip" maxlength="7" autocapitalize="characters" inputmode="text" placeholder="ZIP, e.g. 33556" value="${esc(mpZipDraft)}"><button class="btn dark" data-mp="zipgo">Add pin</button></div>`
-        : `<button class="linkbtn" data-mp="zipopen">Not home right now? Type your ZIP code instead</button>`}
+        ? `<div class="mp-zip mp-zip3"><input class="inp" id="mp-zip" maxlength="10" autocapitalize="characters" inputmode="text" placeholder="ZIP code" value="${esc(mpZipDraft)}">${countrySelectHtml('mp-cc', mpCcDraft)}<button class="btn dark" data-mp="zipgo">Add pin</button></div>`
+        : `<button class="linkbtn" data-mp="zipopen">Not home right now? Type your ZIP or postal code instead</button>`}
       <div class="status" id="mp-status"></div>
       ${others.length ? `<div class="mp-other">
         <div class="mp-step" style="margin-top:0">Already on the map?</div>
@@ -4268,8 +4467,9 @@
     const name = ($('mp-name') && $('mp-name').value.trim()) || '';
     if(!name){ mpMsg('Type your name first (step 1).', 'error'); $('mp-name').focus(); return; }
     const raw = (($('mp-zip') && $('mp-zip').value) || '').trim();
-    const parsed = classifyPostalInput(raw);
-    if(!parsed) return mpMsg('Please enter a 5-digit US ZIP (like 33556) or a Canadian postal code.', 'error');
+    const cc = ($('mp-cc') && $('mp-cc').value) || 'us';
+    const parsed = classifyPostalInput(raw, cc);
+    if(!parsed) return mpMsg(cc === 'us' ? 'Please enter a 5-digit ZIP (like 33556).' : cc === 'ca' ? 'Please enter a Canadian postal code (like T2V 4Z2).' : 'Please type the postal code.', 'error');
     mpBusy = true; mpMsg('Finding your town…');
     let geo;
     try{ geo = await geocodeLocation(parsed); }
@@ -4279,7 +4479,7 @@
       approx:geo.approx, lat:geo.lat, lon:geo.lon, ts:Date.now() };
     pins.push(pin); addMine(pin.id); rememberName(name);
     const ok = await savePins(pins);
-    mpBusy = false; mpDraft = null; mpZipDraft = ''; mpZipOpen = false;
+    mpBusy = false; mpDraft = null; mpZipDraft = ''; mpZipOpen = false; mpCcDraft = 'us';
     renderAll(); renderMyPin(true);
     toast('🐂', `Welcome, ${name}!`, ok ? 'To put it right on your house, use Settings → My pin.' : "Saved on this phone, but couldn't reach the group yet.");
     showView('map'); focusPin(pin.id);
@@ -4532,6 +4732,7 @@
   $('mypin').addEventListener('input', e => {
     if(e.target.id === 'mp-name') mpDraft = e.target.value;
     if(e.target.id === 'mp-zip') mpZipDraft = e.target.value;
+    if(e.target.id === 'mp-cc') mpCcDraft = e.target.value;
   });
   $('mypin').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'mp-zip'){ e.preventDefault(); mpZip(); } });
   $('mypin').addEventListener('click', async e => {
@@ -5197,7 +5398,7 @@
     pins = pr.ok ? pr.data : [];
     trips = tr.ok ? tr.data : [];
     trades = td.ok ? td.data : [];
-    if(repairInsaneCoords(pins.filter(p => !p.exact))) await savePins(pins);
+    if(repairInsaneCoords(pins)) await savePins(pins);
     setTimeout(upgradeGuessedPins, 1500);
     renderAll();
     requestAnimationFrame(()=> setTimeout(fitTraders, 60));
@@ -5217,12 +5418,12 @@
   // internet it gets the real town; without, the improved built-in list
   // at least puts it in the right state.
   async function upgradeGuessedPins(){
-    const todo = pins.filter(p => p.approx && !p.exact && p.zip && classifyPostalInput(p.zip)).slice(0, 6);
+    const todo = pins.filter(p => p.approx && !p.exact && p.zip && classifyPostalInput(p.zip, String(p.country || 'US').toLowerCase())).slice(0, 6);
     if(!todo.length) return;
     const fixes = {};
     for(const p of todo){
       try{
-        const g = await geocodeLocation(classifyPostalInput(p.zip));
+        const g = await geocodeLocation(classifyPostalInput(p.zip, String(p.country || 'US').toLowerCase()));
         if(!g.approx || g.state !== p.state || g.city !== p.city) fixes[p.id] = g;
       }catch(e){}
     }
