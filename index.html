@@ -966,6 +966,18 @@
   .set-row.sr-lockbtn > .sr-coin{ position:absolute; }
   .set-row .sr-coin{ position:absolute; top:50%; right:8px; transform:translateY(-50%); width:20px; height:20px; font-size:12.5px; border-width:1px; }
   .set-list{ gap:8px !important; }
+  /* Settings: bigger icons, medium text, compact rows */
+  .set-list{ gap:8px !important; }
+  .set-row{ gap:10px; padding:4px 42px 4px 6px; border-radius:16px; }
+  .sr-ico{ width:38px; height:38px; font-size:21px; }
+  .sr-ico svg.pin-ico{ width:21px !important; height:28px !important; }
+  .sr-ico.q{ font-size:29px; }
+  .sr-lbl{ font-size:15px; line-height:1.15; }
+  .set-row .sr-coin{ width:26px; height:26px; font-size:15.5px; right:9px; border-width:1.5px; }
+  .set-row .lock-sprinkle span{ font-size:1.2em; }
+  #set-slot .seg span{ font-size:15.5px !important; }
+  .sr-ico.od-ico{ background:linear-gradient(180deg, #0284C7 0%, #38BDF8 70%, #7DD3FC 100%); border-color:#0369A1; }
+  .sh-title .n svg.add-phone-ico{ width:1.1em; height:1.1em; vertical-align:-0.15em; }
   .gg-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px 8px; max-width:420px; margin:0 auto 12px; }
   .gg-grid .gg-note:last-child:nth-child(3n+1){ grid-column:2; }
   #view-goose .gg-grid{ gap:30px 12px; padding:22px 4px 4px; }
@@ -1562,7 +1574,7 @@
     <section class="view scroll" id="view-settings">
       <div class="view-title"><h2>⚙️ Settings</h2></div>
       <div class="panel" id="home-panel" data-pc="#FEF08A">
-        <h3>📱 Add app to your phone</h3>
+        <h3><svg class="add-phone-ico" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><rect x="9" y="3" width="19" height="33" rx="4" fill="#1E293B"/><rect x="11.5" y="7" width="14" height="23" rx="1.5" fill="#7DD3FC"/><rect x="15" y="32" width="7" height="1.8" rx=".9" fill="#94A3B8"/><circle cx="29" cy="28" r="8" fill="#16A34A" stroke="#fff" stroke-width="2"/><path d="M29 24v8M25 28h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg> Add app to your phone</h3>
         <p class="help" id="hs-installed" hidden>✅ You're already using the app from your Home Screen.</p>
         <div class="hs" id="hs-ios">
           <div class="hs-t">🍎 iPhone (Safari)</div>
@@ -1670,7 +1682,7 @@
         <div class="hs">
           <div class="hs-t">⚙️ Settings</div>
           <ul class="gg">
-            <li><b>📱 Add app to your phone</b> &mdash; put the app on your Home Screen.</li>
+            <li><b>Add app to your phone</b> (the phone with the green ＋) &mdash; put the app on your Home Screen.</li>
             <li><b>My pin</b> &mdash; join the map: type your name, tap <b>I'm home</b> (or type your ZIP). Move or change it later here.</li>
             <li><b>🗑️ Delete a pin</b> (inside <b>My pin</b>, at the bottom) &mdash; remove your own pin.</li>
             <li><b>My pin &rarr; ✈️ I am traveling to</b> &mdash; add a trip, or tap <b>Back home</b> when someone returns. <b>🖨️ Print trades</b> &mdash; open trades, all trades, or <b>Profit &amp; Loss</b> for a year; print or save as PDF.</li>
@@ -1721,7 +1733,7 @@
         <h3>How editing works</h3>
         <p class="help" style="margin:0;">Tap any friend's card, then <b>Manage</b> to edit, move the pin, or leave the group. Trades can be changed for 24 hours, pins and trips for 48 hours, then they lock so nothing gets changed by accident. Tap the lock button to unlock, make your change, and lock it again.</p>
       </div>
-    <div class="stamp-line" id="debug-stamp">build 2026-12-18-186</div>
+    <div class="stamp-line" id="debug-stamp">build 2026-12-18-187</div>
   </div>
 </div>
 <div id="print-area" aria-hidden="true"></div>
@@ -4616,7 +4628,7 @@
       };
     });
     od.style.setProperty('--cb', '#B3DEC2'); od.style.setProperty('--ce', '#6AAE82');
-    od.innerHTML = `<span class="sr-ico">☁️</span><span class="sr-lbl">Mo's Friends and Family OneDrive</span><span class="acc-coin sr-coin" aria-hidden="true">$</span>`;
+    od.innerHTML = `<span class="sr-ico od-ico">☁️</span><span class="sr-lbl">Mo's Friends and Family OneDrive</span><span class="acc-coin sr-coin" aria-hidden="true">$</span>`;
     list.appendChild(od);
     // Link button: the group's WhatsApp chat (opens WhatsApp on the "Join group" screen).
     const WA_URL = 'https://chat.whatsapp.com/BnUcjWXs7Ge0rlxyXHJmGo';
