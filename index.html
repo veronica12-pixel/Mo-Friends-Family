@@ -960,6 +960,10 @@
   .sr-ico svg.pin-ico{ width:14px !important; height:19px !important; margin:0 !important; }
   .sr-ico.q{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:22px; color:#7A4B00; }
   .sr-lbl{ font-size:12.5px; font-weight:800; line-height:1.15; }
+  .set-row .lock-sprinkle{ position:absolute; inset:0; pointer-events:none; overflow:hidden; border-radius:inherit; }
+  .set-row .lock-sprinkle span{ position:absolute; line-height:1; }
+  .set-row.sr-lockbtn > :not(.lock-sprinkle){ position:relative; z-index:1; }
+  .set-row.sr-lockbtn > .sr-coin{ position:absolute; }
   .set-row .sr-coin{ position:absolute; top:50%; right:8px; transform:translateY(-50%); width:20px; height:20px; font-size:12.5px; border-width:1px; }
   .set-list{ gap:8px !important; }
   .gg-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px 8px; max-width:420px; margin:0 auto 12px; }
@@ -1587,6 +1591,15 @@
           <button class="lock-btn locked" id="global-lock-btn" aria-label="Unlock editing"></button>
         </div>
       </div>
+      <div class="panel" id="sound-panel">
+        <h3>🔔 Meeting alert sound</h3>
+        <p class="help">The Next Meeting alert still pops up either way. This choice is saved on this phone only.</p>
+        <div class="seg" role="radiogroup" aria-label="Meeting alert sound">
+          <label><input type="radio" name="alert-sound" value="on" checked><span>🔔 Sound on</span></label>
+          <label><input type="radio" name="alert-sound" value="off"><span>🔕 Sound off</span></label>
+        </div>
+        <button class="btn dark block" id="sound-test" type="button" style="margin-top:10px">▶️ Test the sound</button>
+      </div>
       <div class="panel" id="trips-panel">
         <h3>✈️ Trips</h3>
         <button class="btn bull block big" id="set-trip-add" style="margin:0 0 10px">✈️ I'm traveling &mdash; add a trip</button>
@@ -1650,6 +1663,7 @@
           <ul class="gg">
             <li>The date and time of the next group meeting, in <b>ET / CT / MT / PT</b>, with a countdown.</li>
             <li><b>🎥 Join on Zoom</b> opens the meeting; <b>Copy Zoom link</b> copies it; <b>Add to my calendar</b> saves it to your phone's calendar.</li>
+            <li>When the meeting is 3 days away or less, an alert pops up with a jingle. To mute the jingle: <b>Settings &rarr; 🔔 Meeting alert sound &rarr; 🔕 Sound off</b>.</li>
             <li><b>➕ Add meeting information</b> when no meeting is scheduled. To change or delete it, first unlock in <b>Settings &rarr; Editing lock</b>; then <b>Change the meeting</b> and the small <b>Delete meeting</b> link appear.</li>
           </ul>
         </div>
@@ -1661,13 +1675,14 @@
             <li><b>🗑️ Delete a pin</b> (inside <b>My pin</b>, at the bottom) &mdash; remove your own pin.</li>
             <li><b>My pin &rarr; ✈️ I am traveling to</b> &mdash; add a trip, or tap <b>Back home</b> when someone returns. <b>🖨️ Print trades</b> &mdash; open trades, all trades, or <b>Profit &amp; Loss</b> for a year; print or save as PDF.</li>
             <li><b>☁️ Mo's Friends and Family OneDrive</b> &mdash; opens the group's shared files.</li>
+            <li><b>🔔 Meeting alert sound</b> &mdash; choose <b>🔔 Sound on</b> or <b>🔕 Sound off</b> for the jingle that plays with the Next Meeting alert. The alert still pops up either way. <b>▶️ Test the sound</b> plays it once. Saved on your phone only.</li>
           </ul>
         </div>
         <div class="hs">
           <div class="hs-t">🔒 Locking</div>
           <ul class="gg">
             <li>So nothing changes by accident, trades lock after <b>24 hours</b>, pins and trips after <b>48 hours</b>.</li>
-            <li>To change something older, tap <b>Unlock</b> (or use <b>Editing lock</b> here in Settings).</li>
+            <li>To change something older, tap <b>Unlock</b> (or use <b>Editing lock</b> here in Settings &mdash; always the last button, the one sprinkled with little 🔒 locks).</li>
             <li>While editing is on, a gold <b>Editing ON</b> badge blinks at the top right &mdash; <b>tap it to lock</b> when you're done.</li>
           </ul>
         </div>
@@ -1706,7 +1721,7 @@
         <h3>How editing works</h3>
         <p class="help" style="margin:0;">Tap any friend's card, then <b>Manage</b> to edit, move the pin, or leave the group. Trades can be changed for 24 hours, pins and trips for 48 hours, then they lock so nothing gets changed by accident. Tap the lock button to unlock, make your change, and lock it again.</p>
       </div>
-    <div class="stamp-line" id="debug-stamp">build 2026-12-11-185</div>
+    <div class="stamp-line" id="debug-stamp">build 2026-12-18-186</div>
   </div>
 </div>
 <div id="print-area" aria-hidden="true"></div>
@@ -4624,12 +4639,31 @@
     wa.innerHTML = `<span class="sr-ico wa-ico">💬</span><span class="sr-lbl">Join our WhatsApp group</span><span class="acc-coin sr-coin" aria-hidden="true">$</span>`;
     list.appendChild(wa);
     // Button order, then re-shade yellow → green in that order.
-    const ORDER = ['How to use this app', 'Add app to your phone', 'Join our WhatsApp group', "Mo's Friends and Family OneDrive", 'Print trades', 'My pin', 'Editing lock'];
+    const ORDER = ['How to use this app', 'Add app to your phone', 'Join our WhatsApp group', "Mo's Friends and Family OneDrive", 'Print trades', 'My pin', 'Meeting alert sound', 'Editing lock'];
     const SH8 = [['#FEF9C3','#E2CD6E'],['#FBF3B4','#D9C661'],['#F1F5B7','#CBD271'],['#E5F4BC','#B5CF73'],['#D8F1C6','#9FCC80'],['#CDEDD0','#8CC79A'],['#BFE6CB','#76BB8C'],['#B3DEC2','#6AAE82']];
-    const rank = el => { const t = el.querySelector('.sr-lbl').textContent.trim(); const i = ORDER.indexOf(t); return i < 0 ? 99 : i; };
+    // "Editing lock" always stays the very last button.
+    const rank = el => { const t = el.querySelector('.sr-lbl').textContent.trim(); if(t === 'Editing lock') return 1000; const i = ORDER.indexOf(t); return i < 0 ? 99 : i; };
     [...list.children].sort((a, b) => rank(a) - rank(b)).forEach((el, i) => {
       list.appendChild(el); const sh = SH8[Math.min(i, SH8.length - 1)];
       el.style.setProperty('--cb', sh[0]); el.style.setProperty('--ce', sh[1]);
+    });
+    // Editing lock button: little locks sprinkled in random spots, so it's easy to spot.
+    [...list.children].forEach(el => {
+      if(el.querySelector('.sr-lbl').textContent.trim() !== 'Editing lock') return;
+      el.classList.add('sr-lockbtn');
+      const box = document.createElement('span'); box.className = 'lock-sprinkle'; box.setAttribute('aria-hidden', 'true');
+      const N = 8;
+      for(let k = 0; k < N; k++){
+        const L = document.createElement('span');
+        L.textContent = '🔒';
+        L.style.left = (46 + (k + Math.random() * 0.8) * (40 / N)) + '%';
+        L.style.top = (12 + Math.random() * 52) + '%';
+        L.style.fontSize = (11 + Math.random() * 7) + 'px';
+        L.style.transform = `rotate(${Math.round((Math.random() - 0.5) * 50)}deg)`;
+        L.style.opacity = (0.45 + Math.random() * 0.35).toFixed(2);
+        box.appendChild(L);
+      }
+      el.insertBefore(box, el.firstChild);
     });
     board.parentNode.insertBefore(list, board);
   })();
@@ -4814,6 +4848,23 @@
       return (p && p.then) ? p.then(()=>true, ()=>false) : Promise.resolve(true);
     }catch(e){ return Promise.resolve(false); }
   }
+  // Settings → Meeting alert sound: saved on this phone only (each person picks their own).
+  const SOUND_KEY = 'moFriendsAlertSound';
+  function alertSoundOn(){ try{ return localStorage.getItem(SOUND_KEY) !== 'off'; }catch(e){ return true; } }
+  (function(){
+    const on = alertSoundOn();
+    document.querySelectorAll('input[name="alert-sound"]').forEach(r => {
+      r.checked = (r.value === 'on') === on;
+      r.addEventListener('change', ()=>{
+        if(!r.checked) return;
+        try{ localStorage.setItem(SOUND_KEY, r.value); }catch(e){}
+        if(r.value === 'off') toast('🔕', 'Meeting alert sound is off', 'The meeting pop-up still shows, with no jingle.');
+        else { toast('🔔', 'Meeting alert sound is on', ''); playPop(); }
+      });
+    });
+    const t = document.getElementById('sound-test');
+    if(t) t.addEventListener('click', ()=> playPop());
+  })();
   function moneyConfetti(){
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = document.createElement('div'); box.className = 'money-rain'; box.setAttribute('aria-hidden', 'true');
@@ -4855,6 +4906,7 @@
     // The banner pops up as soon as the app opens, and the jingle starts with it.
     // iPhones block any sound until the screen is touched: there the jingle plays on the first touch.
     show();
+    if(!alertSoundOn()) return;   // Settings → Meeting alert sound is off
     playPop().then(ok => {
       if(ok) return;
       const EV = ['touchend', 'pointerup', 'click'];
