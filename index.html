@@ -1167,6 +1167,61 @@
   .mt-times{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:14px 0 4px; }
   .mt-times span{ text-align:center; padding:7px 2px; border-radius:10px; background:#F3EEE2; font-size:11.5px; color:var(--ink-soft); font-weight:700; }
   .mt-times b{ display:block; font-size:14px; color:var(--ink); }
+  /* Next Meeting: topic requests */
+  .tr-box{ margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); }
+  .tr-h{ display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px; }
+  .tr-h .n{ background:#FDE68A; color:#7A4B00; border-radius:10px; padding:1px 8px; font-size:12px; letter-spacing:0; }
+  .tr-list{ display:flex; flex-direction:column; gap:7px; }
+  .tr-item{ display:flex; align-items:flex-start; gap:10px; background:#FEF9C3; border:1px solid #E2CD6E; border-radius:12px; padding:8px 10px; }
+  .tr-item .q{ font-size:18px; line-height:1.2; }
+  .tr-item .t{ flex:1; font-size:15px; line-height:1.3; font-weight:700; color:var(--ink); overflow-wrap:anywhere; }
+  .tr-item .by{ display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft); margin-top:2px; }
+  .tr-item .del{ border:none; background:none; font-size:17px; padding:0 2px; cursor:pointer; }
+  .bulb3d{ overflow:visible; flex-shrink:0; }
+  .tr-h .bulb3d{ width:30px; height:30px; margin:-6px 0 -6px -4px; }
+  .tr-h{ font-size:13px; }
+  .tr-req{ display:flex !important; align-items:center; justify-content:center; gap:8px; padding-top:7px !important; padding-bottom:7px !important; }
+  .tr-req .bulb3d{ width:38px; height:38px; margin:-4px 0; filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+  .sh-title .n .bulb3d{ width:1.15em; height:1.15em; vertical-align:-0.2em; }
+  .tr-item.pick{ cursor:pointer; }
+  .tr-item .ck{ width:24px; height:24px; flex:none; border-radius:7px; border:2px solid #B9A24A; background:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; color:#fff; margin-top:1px; }
+  .tr-item.sel{ background:#FEE2E2; border-color:#F87171; }
+  .tr-item.sel .ck{ background:#DC2626; border-color:#DC2626; }
+  .tr-on{ margin-left:auto; font-size:11px; background:#F5C542; color:#3b2a00; border-radius:8px; padding:2px 7px; letter-spacing:0; }
+  .tr-bulk{ display:flex; gap:8px; margin-top:10px; }
+  .tr-bulk .btn{ flex:1; }
+  .tr-bulk .btn.tr-delsel{ background:#DC2626; border-color:#DC2626; color:#fff; }
+  .tr-bulk .btn.tr-delsel:disabled{ opacity:.45; }
+  /* Your own topic: pencil in the top corner, basket in the bottom corner, far apart so the wrong one isn't tapped */
+  .tr-item.own{ align-items:stretch; min-height:92px; }
+  .tr-item.own .q{ align-self:flex-start; }
+  .tr-item.own .t{ align-self:center; }
+  .tr-acts{ display:flex; flex-direction:column; align-items:center; justify-content:space-between; margin:-6px -6px -6px 0; }
+  .tr-acts button{ width:38px; height:38px; display:flex; align-items:center; justify-content:center; border:none; background:none; font-size:19px; padding:0; border-radius:10px; cursor:pointer; line-height:1; }
+  .tr-acts button:active{ background:rgba(0,0,0,.08); }
+  textarea.tr-ta{ resize:none; overflow:hidden; line-height:1.35; min-height:0; font:inherit; font-size:16px; display:block; width:100%; }
+  /* Topic emoji picker: 3D tiles */
+  .em-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:2px 0 8px; }
+  .em-tile{ display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 2px 5px; border-radius:13px; font:inherit; cursor:pointer; color:var(--ink);
+    background:linear-gradient(180deg,#FFFFFF 0%,#F6F1E3 100%); border:1px solid #D6CCB4;
+    box-shadow:0 4px 0 #CDBF9C, 0 6px 10px rgba(0,0,0,.16), inset 0 1px 0 #fff; transition:transform .08s, box-shadow .08s; }
+  .em-tile span{ font-size:24px; line-height:1.1; filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.25)); }
+  .em-tile small{ font-size:11.5px; font-weight:800; color:var(--ink-soft); line-height:1.1; text-align:center; }
+  .em-tile:active{ transform:translateY(3px); box-shadow:0 1px 0 #CDBF9C, 0 2px 4px rgba(0,0,0,.15); }
+  .em-tile.on{ background:linear-gradient(180deg,#DCFCE7 0%,#86EFAC 100%); border-color:#16A34A;
+    box-shadow:0 4px 0 #15803D, 0 6px 10px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.8); }
+  .em-tile.on small{ color:#14532D; }
+  .tr-item .q{ font-size:22px; }
+  .nm-list{ margin-top:4px; border:1.5px solid #E2CD6E; border-radius:12px; background:#fff; box-shadow:0 8px 20px rgba(0,0,0,.18); overflow:hidden; max-height:260px; overflow-y:auto; }
+  .nm-opt{ display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; font:inherit; font-size:16px; text-align:left; color:var(--ink); background:#fff; border:none; border-bottom:1px solid #F1EAD3; cursor:pointer; }
+  .nm-opt:last-child{ border-bottom:none; }
+  .nm-opt.on, .nm-opt:hover{ background:#FEF9C3; }
+  .nm-opt b{ font-weight:800; }
+  .nm-opt small{ margin-left:auto; color:#6b7280; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:45%; }
+  .nm-miss{ padding:10px 12px; font-size:14px; color:var(--ink-soft); line-height:1.35; }
+  #tr-save:disabled{ opacity:.45; }
+  .tr-empty{ font-size:14px; color:var(--ink-soft); padding:2px 0; }
+  .tr-note{ font-size:12px; color:var(--ink-soft); text-align:center; margin-top:6px; }
   .mt-row{ display:flex; gap:10px; align-items:flex-start; margin-top:10px; font-size:15px; line-height:1.35; }
   .mt-row > span{ font-size:18px; }
   .mt-row b{ display:block; font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; }
@@ -1676,6 +1731,8 @@
             <li>The date and time of the next group meeting, in <b>ET / CT / MT / PT</b>, with a countdown.</li>
             <li><b>🎥 Join on Zoom</b> opens the meeting; <b>Copy Zoom link</b> copies it; <b>Add to my calendar</b> saves it to your phone's calendar.</li>
             <li>When the meeting is 3 days away or less, an alert pops up with a jingle. To mute the jingle: <b>Settings &rarr; 🔔 Meeting alert sound &rarr; 🔕 Sound off</b>.</li>
+            <li><b>💡 Request a topic</b> &rarr; start typing your name and pick it from the list, pick an emoji (📈 Trade, 🥚 Golden Goose, 💰 Profit&hellip;), type the topic you'd like to talk about, then tap <b>➕ Add to the list</b>. It shows under <b>Topic requests</b> for everyone, with your name. On your own topic, tap ✏️ to fix it or 🗑️ to delete it (only you can). The list clears at midnight after the meeting day.</li>
+            <li>To delete several topics at once, unlock in <b>Settings &rarr; Editing lock</b>: tap the topics to check them (or <b>Select all</b>), then <b>🗑️ Delete</b>.</li>
             <li><b>➕ Add meeting information</b> when no meeting is scheduled. To change or delete it, first unlock in <b>Settings &rarr; Editing lock</b>; then <b>Change the meeting</b> and the small <b>Delete meeting</b> link appear.</li>
           </ul>
         </div>
@@ -1704,6 +1761,7 @@
     </section>
   </main>
 
+  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs><radialGradient id="bulb-gl" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFFBEB"/><stop offset=".35" stop-color="#FDE047"/><stop offset=".8" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></radialGradient><linearGradient id="bulb-mt" x1="0" x2="1"><stop offset="0" stop-color="#64748B"/><stop offset=".35" stop-color="#F1F5F9"/><stop offset=".65" stop-color="#CBD5E1"/><stop offset="1" stop-color="#475569"/></linearGradient><radialGradient id="bulb-gw" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#FDE68A" stop-opacity=".85"/><stop offset="1" stop-color="#FDE68A" stop-opacity="0"/></radialGradient></defs></svg>
   <nav class="tabbar" id="tabbar">
     <button class="tab t-green active" data-view="trades" aria-label="Trades"><span class="rb"><svg class="ticker" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="16" width="84" height="68" rx="9" fill="#062A1E" stroke="#F5C542" stroke-width="3"/><line x1="14" y1="36" x2="86" y2="36" stroke="#F5C542" stroke-opacity=".25" stroke-width="1"/><line x1="14" y1="52" x2="86" y2="52" stroke="#F5C542" stroke-opacity=".25" stroke-width="1"/><line x1="14" y1="68" x2="86" y2="68" stroke="#F5C542" stroke-opacity=".25" stroke-width="1"/><text x="17" y="31" font-family="'JetBrains Mono',Courier New,monospace" font-weight="800" font-size="13.5" fill="#F5C542">SPX</text><text x="83" y="31" text-anchor="end" font-family="Arial,sans-serif" font-weight="900" font-size="11.5" fill="#4ADE80">▲</text><text x="17" y="47" font-family="'JetBrains Mono',Courier New,monospace" font-weight="800" font-size="13.5" fill="#F5C542">QQQ</text><text x="83" y="47" text-anchor="end" font-family="Arial,sans-serif" font-weight="900" font-size="11.5" fill="#4ADE80">▲</text><text x="17" y="63" font-family="'JetBrains Mono',Courier New,monospace" font-weight="800" font-size="13.5" fill="#F5C542">SPY</text><text x="83" y="63" text-anchor="end" font-family="Arial,sans-serif" font-weight="900" font-size="11.5" fill="#F87171">▼</text><text x="17" y="79" font-family="'JetBrains Mono',Courier New,monospace" font-weight="800" font-size="13.5" fill="#F5C542">BTC</text><text x="83" y="79" text-anchor="end" font-family="Arial,sans-serif" font-weight="900" font-size="11.5" fill="#4ADE80">▲</text></svg></span><span class="tl">Trades</span></button>
     <button class="tab t-cal" data-view="meeting" aria-label="Next Meeting"><span class="rb" id="meet-tab-ico"></span><span class="tl">Next Meeting</span></button>
@@ -1733,7 +1791,7 @@
         <h3>How editing works</h3>
         <p class="help" style="margin:0;">Tap any friend's card, then <b>Manage</b> to edit, move the pin, or leave the group. Trades can be changed for 24 hours, pins and trips for 48 hours, then they lock so nothing gets changed by accident. Tap the lock button to unlock, make your change, and lock it again.</p>
       </div>
-    <div class="stamp-line" id="debug-stamp">build 2026-12-18-187</div>
+    <div class="stamp-line" id="debug-stamp">build 2026-12-18-193</div>
   </div>
 </div>
 <div id="print-area" aria-hidden="true"></div>
@@ -4837,6 +4895,41 @@
     try{ await withTimeout(window.storage.set(MEET_KEY, JSON.stringify(m), true), 4000); return true; }
     catch(e){ return false; }
   }
+  // Topic requests: one shared list, each topic tied to the meeting date it was asked for.
+  // A topic disappears at midnight at the end of that meeting's day (in the meeting's time zone).
+  const TOPIC_KEY = 'meetTopics', MY_TOPICS_KEY = 'moFriendsMyTopics';
+  const BULB = '<svg class="bulb3d" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="23" fill="url(#bulb-gw)"/><path d="M24 4C15.7 4 9.5 10.3 9.5 18.2c0 5.2 2.6 8.6 5.2 11.4 1.6 1.7 2.6 3.4 2.9 5.6h12.8c.3-2.2 1.3-3.9 2.9-5.6 2.6-2.8 5.2-6.2 5.2-11.4C38.5 10.3 32.3 4 24 4z" fill="url(#bulb-gl)" stroke="#92400E" stroke-width="1.3"/><path d="M19.5 34.5c0-4 1-6.5 2-9.5M28.5 34.5c0-4-1-6.5-2-9.5M21.5 25c1-1.6 4-1.6 5 0" fill="none" stroke="#B45309" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="18" cy="12.5" rx="3.6" ry="5.6" transform="rotate(25 18 12.5)" fill="#fff" opacity=".85"/><rect x="17" y="35" width="14" height="8" rx="2" fill="url(#bulb-mt)" stroke="#334155" stroke-width="1"/><path d="M17.5 37.6h13M17.5 40.3h13" stroke="#334155" stroke-width=".9" opacity=".6"/><path d="M20.5 43h7l-1.2 2.6h-4.6z" fill="#334155"/></svg>';
+  const TOPIC_EMOJI = [['💬','General'],['❓','Question'],['📈','Trade'],['🥚','Golden Goose'],['💰','Profit'],['🛡️','Risk'],['📅','Timing'],['🎓','Learning']];
+  const trSel = new Set();   // topics checked for deleting (only while editing is unlocked)
+  let topics = [];
+  async function loadTopics(){
+    try{
+      const res = await withTimeout(window.storage.get(TOPIC_KEY, true), 4000);
+      const v = res && res.value ? JSON.parse(res.value) : [];
+      return { ok:true, data: Array.isArray(v) ? v : [] };
+    }catch(e){ return { ok:false, data:[] }; }
+  }
+  async function saveTopics(list){
+    try{ await withTimeout(window.storage.set(TOPIC_KEY, JSON.stringify(list), true), 4000); return true; }
+    catch(e){ return false; }
+  }
+  function myTopicIds(){ try{ return JSON.parse(localStorage.getItem(MY_TOPICS_KEY) || '[]'); }catch(e){ return []; } }
+  function addMyTopic(id){ try{ const a = myTopicIds(); a.push(id); localStorage.setItem(MY_TOPICS_KEY, JSON.stringify(a.slice(-50))); }catch(e){} }
+  // Midnight at the end of the given meeting date, in that meeting's time zone.
+  function topicCutoff(date, tz){
+    if(!date) return 0;
+    const [y, mo, d] = date.split('-').map(Number);
+    const next = new Date(Date.UTC(y, mo - 1, d + 1));
+    const nd = `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, '0')}-${String(next.getUTCDate()).padStart(2, '0')}`;
+    const t = meetingInstant({ date:nd, time:'00:00', tz: tz || 'America/Chicago' });
+    return t ? t.getTime() : 0;
+  }
+  const liveTopics = list => (list || []).filter(t => t && t.text && topicCutoff(t.mdate, t.tz) > Date.now());
+  // Drop expired topics from the shared list (any phone that opens the app does the cleanup).
+  async function pruneTopics(){
+    const keep = liveTopics(topics);
+    if(keep.length !== topics.length){ topics = keep; await saveTopics(keep); }
+  }
   // The meeting's exact moment, from its date + time in the zone it was set in.
   function meetingInstant(m){
     if(!m || !m.date) return null;
@@ -4991,7 +5084,127 @@
       ${!allUnlocked
         ? ''   // Change / Delete only appear after unlocking in Settings → Editing lock
         : `<button class="btn bull block" data-mt="edit">✏️ Change the meeting</button>
-           <div class="mt-del-wrap" id="mt-del-wrap"><button class="mt-del" data-mt="del">Delete meeting</button></div>`}`;
+           <div class="mt-del-wrap" id="mt-del-wrap"><button class="mt-del" data-mt="del">Delete meeting</button></div>`}
+      ${topicsHtml(m)}`;
+  }
+  function topicsHtml(m){
+    const mine = myTopicIds();
+    const list = liveTopics(topics).filter(t => t.mdate === m.date).sort((a, b) => a.ts - b.ts);
+    // Unlocked in Settings: checkboxes to delete several at once. Otherwise only the author sees 🗑️ on their own topic.
+    const pick = allUnlocked && list.length > 0;
+    [...trSel].forEach(id => { if(!list.some(t => t.id === id)) trSel.delete(id); });
+    if(!allUnlocked) trSel.clear();
+    const items = list.map(t => {
+      const d = new Date(t.ts).toLocaleDateString('en-US', { month:'short', day:'numeric' });
+      const own = mine.includes(t.id), sel = trSel.has(t.id);
+      const body = `<div class="t">${esc(t.text)}<span class="by">— ${esc(t.by || 'Someone')} · ${esc(d)}${own ? ' (you)' : ''}</span></div>`;
+      if(pick) return `<div class="tr-item pick${sel ? ' sel' : ''}" data-mt="tsel" data-id="${esc(t.id)}" role="checkbox" aria-checked="${sel}"><span class="ck">${sel ? '✓' : ''}</span>${body}</div>`;
+      return `<div class="tr-item${own ? ' own' : ''}"><span class="q">${esc(TOPIC_EMOJI.some(x => x[0] === t.emoji) ? t.emoji : '💬')}</span>${body}${
+        own ? `<div class="tr-acts"><button data-mt="tedit" data-id="${esc(t.id)}" aria-label="Edit my topic">✏️</button><button class="del" data-mt="tdel" data-id="${esc(t.id)}" aria-label="Delete my topic">🗑️</button></div>` : ''}</div>`;
+    }).join('');
+    const n = trSel.size, all = n === list.length;
+    return `<div class="tr-box">
+        <div class="tr-h">${BULB} Topic requests${list.length ? ` <span class="n">${list.length}</span>` : ''}${pick ? '<span class="tr-on">🔓 Editing ON</span>' : ''}</div>
+        ${list.length ? `<div class="tr-list">${items}</div>` : '<div class="tr-empty">No topics yet. Is there something you\'d like to talk about?</div>'}
+        ${pick ? `<div class="tr-bulk"><button class="btn" data-mt="tall">${all ? 'Clear all' : 'Select all'}</button><button class="btn tr-delsel" data-mt="tdelsel" ${n ? '' : 'disabled'}>🗑️ Delete${n ? ` (${n})` : ''}</button></div>` : ''}
+        <button class="btn bull block tr-req" data-mt="treq" style="margin-top:10px">${BULB}<span>Request a topic</span></button>
+        <div class="tr-note">Requests are cleared at midnight after the meeting day.</div>
+      </div>`;
+  }
+  function openTopicRequest(editId){
+    const m = meeting, when = meetingInstant(m); if(!when) return;
+    const editing = editId ? topics.find(t => t.id === editId) : null;
+    if(editId && !editing) return;
+    const day = when.toLocaleDateString('en-US', { timeZone: m.tz || 'America/Chicago', weekday:'long', month:'short', day:'numeric' });
+    openSheet(`<div class="sh-title"><div class="n">${BULB} ${editing ? 'Edit your topic' : 'Request a topic'}</div><div class="w">For the ${esc(day)} meeting.</div></div>
+      <form id="tr-form" autocomplete="off">
+        <label class="fld" for="tr-name">Your name</label><input class="inp" id="tr-name" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="Start typing your name">
+        <div id="tr-names" class="nm-list" hidden></div>
+        <label class="fld">Pick an emoji for your topic</label>
+        <div class="em-row" id="tr-emoji" role="radiogroup" aria-label="Topic emoji">${TOPIC_EMOJI.map(([e, l]) =>
+          `<button type="button" class="em-tile${(editing && editing.emoji ? editing.emoji : '💬') === e ? ' on' : ''}" data-e="${e}" role="radio" aria-checked="${(editing && editing.emoji ? editing.emoji : '💬') === e}"><span>${e}</span><small>${l}</small></button>`).join('')}</div>
+        <label class="fld" for="tr-text">Topic you'd like to talk about</label><textarea class="inp tr-ta" id="tr-text" rows="2" maxlength="250" placeholder="e.g. When to roll the monthly call">${editing ? esc(editing.text) : ''}</textarea>
+        <p class="privacy">Your topic and name will show on the Next Meeting page for everyone in the group.</p>
+        <div class="sh-acts"><button type="button" class="btn" id="tr-cancel">Cancel</button><button type="submit" class="btn bull" id="tr-save">${editing ? '💾 Save changes' : '➕ Add to the list'}</button></div>
+        <div class="status" id="sheet-status"></div>
+      </form>`);
+    sheetBody.onclick = null;
+    $('tr-cancel').onclick = closeSheet;
+    // Your name: pick from the members on the map. The box starts empty every time.
+    const members = [];
+    pins.forEach(pn => {
+      const n = String(pn.name || '').trim();
+      if(!n || n === 'Anonymous' || members.some(x => x.name.toLowerCase() === n.toLowerCase())) return;
+      members.push({ name:n, where:placeText(pn) });
+    });
+    members.sort((a, b) => a.name.localeCompare(b.name));
+    let picked = '', hi = 0, shown = [];
+    const inp = $('tr-name'), box = $('tr-names'), save = $('tr-save');
+    const bold = (n, q) => { const i = n.toLowerCase().indexOf(q); return i < 0 ? esc(n) : esc(n.slice(0, i)) + '<b>' + esc(n.slice(i, i + q.length)) + '</b>' + esc(n.slice(i + q.length)); };
+    const setPicked = n => { picked = n; save.disabled = !picked; };
+    function showNames(){
+      const q = inp.value.trim().toLowerCase();
+      if(!q){ box.hidden = true; shown = []; return; }
+      const starts = members.filter(m => m.name.toLowerCase().startsWith(q) || m.name.toLowerCase().split(/\s+/).some(w => w.startsWith(q)));
+      const inside = members.filter(m => !starts.includes(m) && m.name.toLowerCase().includes(q));
+      shown = starts.concat(inside).slice(0, 8); hi = 0;
+      box.innerHTML = shown.length
+        ? shown.map((m, i) => `<button type="button" class="nm-opt${i === hi ? ' on' : ''}" data-i="${i}"><span>${bold(m.name, q)}</span>${m.where ? `<small>${esc(m.where)}</small>` : ''}</button>`).join('')
+        : '<div class="nm-miss">No member with that name. Not on the map yet? Join from <b>Settings &rarr; My pin</b>.</div>';
+      box.hidden = false;
+    }
+    function choose(m){ inp.value = m.name; setPicked(m.name); box.hidden = true; sheetMsg(''); $('tr-text').focus(); }
+    inp.addEventListener('input', ()=>{
+      const exact = members.find(m => m.name.toLowerCase() === inp.value.trim().toLowerCase());
+      setPicked(exact ? exact.name : '');
+      showNames();
+    });
+    inp.addEventListener('focus', ()=>{ if(!picked) showNames(); });
+    inp.addEventListener('keydown', e => {
+      if(box.hidden || !shown.length) return;
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : shown.length - 1)) % shown.length;
+        box.querySelectorAll('.nm-opt').forEach((o, i) => o.classList.toggle('on', i === hi)); }
+      else if(e.key === 'Enter'){ e.preventDefault(); choose(shown[hi]); }
+    });
+    // pointerdown + preventDefault: the tap picks the name before the box loses focus.
+    box.addEventListener('pointerdown', e => { const o = e.target.closest('.nm-opt'); if(!o) return; e.preventDefault(); choose(shown[+o.dataset.i]); });
+    box.addEventListener('click', e => { const o = e.target.closest('.nm-opt'); if(o) choose(shown[+o.dataset.i]); });
+    inp.addEventListener('blur', ()=> setTimeout(()=>{ box.hidden = true; }, 150));
+    let emoji = editing && editing.emoji ? editing.emoji : '💬';
+    $('tr-emoji').addEventListener('click', e => {
+      const b = e.target.closest('.em-tile'); if(!b) return;
+      emoji = b.dataset.e;
+      $('tr-emoji').querySelectorAll('.em-tile').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+    });
+    // The topic box grows a row at a time as you type.
+    const ta = $('tr-text');
+    const grow = ()=>{ ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; };
+    ta.addEventListener('input', grow); setTimeout(grow, 0);
+    if(editing){ inp.value = editing.by || ''; setPicked(editing.by || ''); }
+    else setPicked('');
+    $('tr-form').onsubmit = async e => {
+      e.preventDefault();
+      const by = picked, text = $('tr-text').value.replace(/\s+/g, ' ').trim();
+      if(!by) return sheetMsg('Pick your name from the list.', 'error');
+      if(!text) return sheetMsg('Type the topic you would like to talk about.', 'error');
+      if(offline()) return sheetMsg("You're offline — this needs an internet connection.", 'error');
+      $('tr-save').disabled = true;
+      // Read the latest list first, so nobody else's topic gets lost.
+      const r = await loadTopics(); if(r.ok) topics = r.data;
+      if(editing){
+        if(!topics.some(t => t.id === editing.id)){ closeSheet(); renderMeeting(); toast('⚠️', 'That topic was already removed', ''); return; }
+        topics = topics.map(t => t.id === editing.id ? Object.assign({}, t, { text, by, emoji, edited: Date.now() }) : t);
+        const ok2 = await saveTopics(topics);
+        closeSheet(); renderMeeting();
+        toast('💡', 'Topic updated', ok2 ? 'Everyone in the group will see the change.' : "Saved on this phone, but couldn't reach the group yet.");
+        return;
+      }
+      const t = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, by, emoji, ts: Date.now(), mdate: meeting.date, tz: meeting.tz || 'America/Chicago' };
+      topics = liveTopics(topics).concat(t); addMyTopic(t.id);
+      const ok = await saveTopics(topics);
+      closeSheet(); renderMeeting();
+      toast('💡', 'Topic added', ok ? 'Everyone in the group will see it.' : "Saved on this phone, but couldn't reach the group yet.");
+    };
   }
   const zoomUrl = l => /^https?:\/\//i.test(l) ? l : 'https://' + l;
   function openMeetingEdit(){
@@ -5024,6 +5237,11 @@
       const link = $('mt-link').value.trim();
       if(link && (/\s/.test(link) || !/\./.test(link))) return sheetMsg('That Zoom link doesn’t look right — paste the whole link.', 'error');
       $('mt-save').disabled = true;
+      if(upcoming && prev.date && prev.date !== $('mt-date').value){
+        const r = await loadTopics(); if(r.ok) topics = r.data;
+        topics = topics.map(t => t.mdate === prev.date ? Object.assign({}, t, { mdate:$('mt-date').value, tz:$('mt-tz').value }) : t);
+        saveTopics(topics);
+      }
       meeting = { date:$('mt-date').value, time:$('mt-time').value, tz:$('mt-tz').value,
         topic:$('mt-topic').value.trim(), link, linkDate: link ? $('mt-date').value : '', zid:$('mt-zid').value.trim(), zpw:$('mt-zpw').value.trim(), ts:Date.now() };
       const ok = await saveMeeting(meeting);
@@ -5115,6 +5333,36 @@
     else if(b.dataset.mt === 'away'){ const pk = $('mt-pick'); pk.hidden = !pk.hidden; if(!pk.hidden) $('mt-where').focus(); }
     else if(b.dataset.mt === 'away-auto'){ try{ localStorage.removeItem('moFriendsMyPlace'); }catch(e){} renderMeeting(); }
     else if(b.dataset.mt === 'addlink'){ openAddZoomLink(); }
+    else if(b.dataset.mt === 'treq'){ openTopicRequest(); }
+    else if(b.dataset.mt === 'tedit'){ if(myTopicIds().includes(b.dataset.id)) openTopicRequest(b.dataset.id); }
+    else if(b.dataset.mt === 'tsel'){ const id = b.dataset.id; trSel.has(id) ? trSel.delete(id) : trSel.add(id); renderMeeting(); }
+    else if(b.dataset.mt === 'tall'){
+      const ids = liveTopics(topics).filter(t => meeting && t.mdate === meeting.date).map(t => t.id);
+      if(ids.every(id => trSel.has(id))) trSel.clear(); else ids.forEach(id => trSel.add(id));
+      renderMeeting();
+    }
+    else if(b.dataset.mt === 'tdelsel'){
+      if(!allUnlocked || !trSel.size) return;
+      if(offline()){ toast('⚠️', "You're offline", 'Try again when connected.'); return; }
+      const gone = new Set(trSel), n = gone.size;
+      loadTopics().then(async r => {
+        if(r.ok) topics = r.data;
+        topics = topics.filter(t => !gone.has(t.id)); trSel.clear();
+        await saveTopics(topics); renderMeeting();
+        toast('🗑️', n === 1 ? 'Topic removed' : `${n} topics removed`, '');
+      });
+    }
+    else if(b.dataset.mt === 'tdel'){
+      if(offline()){ toast('⚠️', "You're offline", 'Try again when connected.'); return; }
+      const id = b.dataset.id;
+      if(!myTopicIds().includes(id)) return;   // only the author can delete their own topic
+      loadTopics().then(async r => {
+        if(r.ok) topics = r.data;
+        topics = topics.filter(t => t.id !== id);
+        await saveTopics(topics); renderMeeting();
+        toast('🗑️', 'Topic removed', '');
+      });
+    }
     else if(b.dataset.mt === 'lockall'){ $('unlocked-pill').click(); }
     else if(b.dataset.mt === 'copy'){ copyText(zoomUrl(meeting.link)).then(ok => toast(ok ? '📋' : '⚠️', ok ? 'Zoom link copied' : "Couldn't copy", ok ? 'Paste it anywhere.' : 'Press and hold the Join button instead.')); }
     else if(b.dataset.mt === 'unlock'){ unlocked.add('meeting'); renderMeeting(); }
@@ -5459,6 +5707,7 @@
     initMap();
     const [pr, tr, td] = await Promise.all([loadPinsOrKeep(), loadTrips(), loadTrades()]);
     loadMeeting().then(r => { if(r.ok){ meeting = r.data; } renderMeeting(); setTimeout(meetingReminder, 800); });
+    loadTopics().then(r => { if(r.ok){ topics = r.data; pruneTopics(); renderMeeting(); } });
     pins = pr.ok ? pr.data : [];
     trips = tr.ok ? tr.data : [];
     trades = td.ok ? td.data : [];
@@ -5509,6 +5758,8 @@
     if(changed){ renderAll(); fitTraders(); }
     const mr = await loadMeeting();
     if(mr.ok && JSON.stringify(mr.data) !== JSON.stringify(meeting)){ meeting = mr.data; renderMeeting(); }
+    const tq = await loadTopics();
+    if(tq.ok && JSON.stringify(tq.data) !== JSON.stringify(topics)){ topics = tq.data; renderMeeting(); }
   }, 10000);
 })();
 </script>
