@@ -1791,7 +1791,7 @@
         <h3>How editing works</h3>
         <p class="help" style="margin:0;">Tap any friend's card, then <b>Manage</b> to edit, move the pin, or leave the group. Trades can be changed for 24 hours, pins and trips for 48 hours, then they lock so nothing gets changed by accident. Tap the lock button to unlock, make your change, and lock it again.</p>
       </div>
-    <div class="stamp-line" id="debug-stamp">build 2026-12-18-193</div>
+    <div class="stamp-line" id="debug-stamp">build 2026-12-18-195</div>
   </div>
 </div>
 <div id="print-area" aria-hidden="true"></div>
@@ -2728,8 +2728,11 @@
   // The EDIT square sits just under the header: keep its position in step with the header height.
   function placeEditBadge(){ const h = document.querySelector('header.top'); if(h) document.querySelector('.app').style.setProperty('--hdr-h', h.offsetHeight + 'px'); }
   window.addEventListener('resize', placeEditBadge); setTimeout(placeEditBadge, 0); setTimeout(placeEditBadge, 1500);
+  // Remember the open page, so refreshing the browser stays on that page (not back to Trades).
+  const VIEW_KEY = 'moFriendsView';
   function showView(name){
     currentView = name;
+    try{ sessionStorage.setItem(VIEW_KEY, name); }catch(e){}
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
     document.body.classList.toggle('on-goose', name === 'goose');
     document.body.classList.toggle('on-meeting', name === 'meeting');
@@ -4993,7 +4996,10 @@
     const day = x => { const t = new Date(x); return new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime(); };
     const days = Math.round((day(when) - day(Date.now())) / 86400000);
     if(!force && (days < 0 || days > 3 || when.getTime() < Date.now() - 3 * 3600000)) return;
-    // Shows every time the app is opened while the meeting is 3 days away or less.
+    // Shows when the app is opened while the meeting is 3 days away or less — not again on a page refresh.
+    if(!force){
+      try{ if(sessionStorage.getItem('moFriendsMeetShown')) return; sessionStorage.setItem('moFriendsMeetShown', '1'); }catch(e){}
+    }
     const z = m.tz || 'America/Chicago';
     const head = days <= 0 ? 'Meeting is TODAY!' : days === 1 ? 'Meeting is TOMORROW!' : `Meeting in ${days} days!`;
     const date = when.toLocaleDateString('en-US', { timeZone:z, weekday:'long', month:'long', day:'numeric' });
@@ -5707,6 +5713,14 @@
     initMap();
     const [pr, tr, td] = await Promise.all([loadPinsOrKeep(), loadTrips(), loadTrades()]);
     loadMeeting().then(r => { if(r.ok){ meeting = r.data; } renderMeeting(); setTimeout(meetingReminder, 800); });
+    // After a refresh, reopen the page that was showing.
+    try{
+      const v = sessionStorage.getItem(VIEW_KEY);
+      if(v && v !== 'trades' && document.getElementById('view-' + v)){
+        if(v === 'settings' || v === 'goose') openAcc(null);
+        showView(v);
+      }
+    }catch(e){}
     loadTopics().then(r => { if(r.ok){ topics = r.data; pruneTopics(); renderMeeting(); } });
     pins = pr.ok ? pr.data : [];
     trips = tr.ok ? tr.data : [];
